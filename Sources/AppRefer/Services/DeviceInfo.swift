@@ -4,6 +4,15 @@ import UIKit
 #endif
 
 enum AppReferDeviceInfo {
+    /// The running app's version and build, saved with every event when it is tracked, so an event
+    /// sent later (offline, retried, after an update) still says which version it happened on.
+    static func appVersionFields(_ info: [String: Any]? = Bundle.main.infoDictionary) -> [String: String] {
+        var out: [String: String] = [:]
+        if let v = info?["CFBundleShortVersionString"] as? String, !v.isEmpty { out["app_version"] = v }
+        if let b = info?["CFBundleVersion"] as? String, !b.isEmpty { out["app_build"] = b }
+        return out
+    }
+
     static func collect() -> [String: Any] {
         var info: [String: Any] = [
             "platform": "ios",
