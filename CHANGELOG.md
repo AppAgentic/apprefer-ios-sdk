@@ -2,6 +2,10 @@
 
 - Every event now carries the app version and build it happened on (`app_version`, `app_build`). They are saved with the event when it is tracked, so one sent later, after the app was updated, keeps its original version. Left out when unknown. Nothing to change in your app.
 
+## 0.14.2
+
+- Version parity bump only. Android, Flutter and React Native add an explicit Android "not answered yet" tracking choice; iOS keeps reading ATT.
+
 ## 0.14.0 (candidate, not published)
 
 - Support: `AppRefer.support.send(_:subject:context:)` starts a new conversation without opening the chat and returns its id, for an app's own "Report a problem" form. `context` (`[String: String]`) is the app's own data, sent as `context.app` on the new conversation and never shown to the customer. Empty text throws `AppReferSupportError` (code `EMPTY_TEXT`). One `clientMessageId` per call; network errors, 408, 429 and 5xx are retried twice (about 0.5 s and 1.5 s) with the same id, then thrown. Same session, profile, reset and 401 handling as the chat; a reset or account switch while it runs throws `CancellationError`.
