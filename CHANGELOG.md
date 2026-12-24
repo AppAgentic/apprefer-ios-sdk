@@ -1,3 +1,7 @@
+## 0.15.0
+
+- Every event now carries the app version and build it happened on (`app_version`, `app_build`). They are saved with the event when it is tracked, so one sent later, after the app was updated, keeps its original version. Left out when unknown. Nothing to change in your app.
+
 ## 0.14.2
 
 - Version parity bump only. Android, Flutter and React Native add an explicit Android "not answered yet" tracking choice; iOS keeps reading ATT.

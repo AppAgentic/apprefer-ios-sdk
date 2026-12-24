@@ -88,9 +88,11 @@ final class ConversionValueTests: XCTestCase {
     }
 
     func testSendsTheInstallDateSoAReinstallStartsFresh() async {
-        defaults.set("2026-10-16T09:00:00Z", forKey: "apprefer_first_run_date")
+        // A recent date: nothing is sent once the conversion window has passed.
+        let installed = ISO8601DateFormatter().string(from: Date().addingTimeInterval(-86400))
+        defaults.set(installed, forKey: "apprefer_first_run_date")
         await sdk.refreshConversionValue(force: true)
-        XCTAssertEqual(firstParty.bodies.last?["installed_at"] as? String, "2026-10-16T09:00:00Z")
+        XCTAssertEqual(firstParty.bodies.last?["installed_at"] as? String, installed)
     }
 
     func testAForcedCheckDuringARunningOneRunsAfterIt() async {

@@ -824,6 +824,8 @@ public actor AppRefer {
         guard canCollect, let deviceId = storage.deviceId() else { return .dropped }
         let id = UUID().uuidString
         var body: [String: Any] = ["device_id": deviceId, "event_name": eventName, "eventId": id]
+        body["tracked_at"] = Int64(Date().timeIntervalSince1970 * 1000)
+        for (key, value) in AppReferDeviceInfo.appVersionFields() { body[key] = value }
         if !eventName.hasPrefix("_"), let userId = storage.getUserId() { body["app_user_id"] = userId }
         if let properties { body["properties"] = properties }
         if let revenue { body["revenue"] = revenue }

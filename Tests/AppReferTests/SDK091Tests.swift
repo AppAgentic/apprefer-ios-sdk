@@ -78,6 +78,8 @@ final class SDK091Tests: XCTestCase {
         let original = events[0].id
         let body = try JSONSerialization.jsonObject(with: events[0].body) as! [String: Any]
         XCTAssertEqual(body["app_user_id"] as? String, "A")
+        // The version is saved with the event, not read when it is finally sent.
+        for (key, value) in AppReferDeviceInfo.appVersionFields() { XCTAssertEqual(body[key] as? String, value) }
         storage.setUserId("B")
         events[0].nextAttempt = .distantPast; storage.pendingEvents = try JSONEncoder().encode(events)
         let next = AppRefer(config: AppReferConfig(apiKey: "pk_test"), storage: storage, trackingClient: poster, firstPartyClient: poster)
@@ -86,6 +88,11 @@ final class SDK091Tests: XCTestCase {
         XCTAssertEqual(bodies.count, 2)
         XCTAssertTrue(bodies.allSatisfy { $0["app_user_id"] as? String == "A" && $0["eventId"] as? String == original })
         await sdk._clearPendingEvents()
+    }
+    func testAppVersionFieldsOmitWhatIsMissing() {
+        XCTAssertEqual(AppReferDeviceInfo.appVersionFields(["CFBundleShortVersionString": "7.0.1", "CFBundleVersion": "812"]), ["app_version": "7.0.1", "app_build": "812"])
+        XCTAssertEqual(AppReferDeviceInfo.appVersionFields(["CFBundleShortVersionString": ""]), [:])
+        XCTAssertEqual(AppReferDeviceInfo.appVersionFields(nil), [:])
     }
     func testAnonymousAndInternalEventsDoNotGainIdentity() async {
         let (sdk, storage, poster, _) = fixture()
