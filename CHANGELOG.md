@@ -1,3 +1,7 @@
+## 0.16.0
+
+- A purchase started in the app sends its purchase intent (`purchase: true`). When it is a new transaction after the previous period ended, AppRefer moves ownership to that buyer, so buying again after an account switch lands on the right customer. `Transaction.updates` and automatic renewals never move ownership; `restorePurchases()` can still move any purchase. Retry queues keep the intent.
+
 ## 0.15.0
 
 - Every event now carries the app version and build it happened on (`app_version`, `app_build`). They are saved with the event when it is tracked, so one sent later, after the app was updated, keeps its original version. Left out when unknown. Nothing to change in your app.

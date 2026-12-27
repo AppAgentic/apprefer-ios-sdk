@@ -636,14 +636,16 @@ actor BillingEngine {
         let deviceId = linkableDeviceId(for: owner)
         let sent = Self.sendable(attributes, linked: deviceId != nil)
         do {
-            // Never a restore: purchases and Transaction.updates (renewals included) must
-            // not move a purchase owned by another app user to whoever is signed in.
+            // Never a restore. A purchase started in the app sends its intent so the server
+            // may move ownership after the previous period ended; Transaction.updates and
+            // renewals (which have no intent) leave the owner alone.
             let endpoint = BillingAPIClient.Endpoint.purchase(
                 appUserId: owner,
                 appreferId: deviceId,
                 signedTransaction: transaction.signedTransaction,
                 attributes: sent,
                 restore: false,
+                purchase: suppliedIntent != nil || intent != nil,
                 presentedOfferingContext: intent?.presentedOfferingContext,
                 bucketId: intent?.bucketId
             )
@@ -678,6 +680,7 @@ actor BillingEngine {
                 signedTransaction: transaction.signedTransaction,
                 enqueuedAt: now(),
                 attempts: Self.countsAsAttempt(error) ? 1 : 0,
+                purchase: suppliedIntent != nil || intent != nil,
                 kind: transaction.kind.rawValue,
                 accountToken: transaction.appAccountToken
             ))
@@ -897,7 +900,7 @@ actor BillingEngine {
                 let endpoint = BillingAPIClient.Endpoint.purchase(
                     appUserId: entry.appUserId, appreferId: linkableDeviceId(for: entry.appUserId) == nil ? nil : entry.appreferId,
                     signedTransaction: entry.signedTransaction, attributes: [:],
-                    restore: entry.restore == true,
+                    restore: entry.restore == true, purchase: entry.purchase == true,
                     presentedOfferingContext: entry.presentedOfferingContext,
                     bucketId: entry.bucketId
                 )

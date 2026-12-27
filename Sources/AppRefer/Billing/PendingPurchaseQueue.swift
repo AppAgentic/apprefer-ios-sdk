@@ -13,6 +13,8 @@ struct PendingPurchase: Codable, Equatable, Sendable {
     var attempts: Int
     /// Queued by Restore Purchases, so the retry is still sent as a restore.
     var restore: Bool? = nil
+    /// The user started this purchase in the app, so a retry keeps its purchase intent.
+    var purchase: Bool? = nil
     /// `StoreTransaction.Kind` raw value, so a rejected consumable is never finished.
     var kind: String? = nil
     var accountToken: UUID? = nil
@@ -100,7 +102,8 @@ final class PendingPurchaseQueue {
 
     /// Adds or refreshes an entry; one entry per transaction id. An explicit restore takes
     /// the entry over (owner and restore intent together); an ordinary delivery never
-    /// rewrites a queued restore. Returns whether the entry is now durably saved.
+    /// rewrites a queued restore or clears a queued purchase intent. Returns whether the
+    /// entry is now durably saved.
     @discardableResult
     func add(_ entry: PendingPurchase) -> Bool {
         if let index = entries.firstIndex(where: { $0.transactionId == entry.transactionId }) {
@@ -108,6 +111,10 @@ final class PendingPurchaseQueue {
                 return isDurable(transactionId: entry.transactionId) || save(changed: entry.transactionId)
             }
             var merged = entry
+            if entries[index].purchase == true, entry.purchase != true, entry.restore != true {
+                // Keep the buyer and intent already queued; an explicit restore still takes over.
+                merged = entries[index]
+            }
             merged.presentedOfferingContext = entries[index].presentedOfferingContext ?? entry.presentedOfferingContext
             merged.bucketId = entries[index].bucketId ?? entry.bucketId
             entries[index] = merged
