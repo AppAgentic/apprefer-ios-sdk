@@ -62,6 +62,16 @@ final class BillingRequestTests: XCTestCase {
             baseURL: base, apiKey: "k"
         )
         XCTAssertEqual(request.jsonBody?["restore"] as? Bool, true)
+        XCTAssertNil(request.jsonBody?["purchase"])
+    }
+
+    func testPurchaseIntentRequestSendsPurchaseTrue() throws {
+        let request = try BillingAPIClient.makeRequest(
+            .purchase(appUserId: "u", appreferId: nil, signedTransaction: "eyJ.jws.sig", attributes: [:], restore: false, purchase: true),
+            baseURL: base, apiKey: "k"
+        )
+        XCTAssertEqual(request.jsonBody?["purchase"] as? Bool, true)
+        XCTAssertNil(request.jsonBody?["restore"])
     }
 
     func testBackoffStatuses() {

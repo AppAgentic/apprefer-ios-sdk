@@ -110,6 +110,35 @@ final class BillingReviewFixesTests: XCTestCase {
         _ = await engine.process(BillingFixtures.update(BillingFixtures.transaction(), counter: FinishCounter()))
         let body = try XCTUnwrap(transport.requests(to: purchasesPath).last?.jsonBody)
         XCTAssertNil(body["restore"])
+        XCTAssertNil(body["purchase"], "a background update has no purchase intent")
+    }
+
+    private func newPurchase(_ id: String) -> StoreTransaction {
+        StoreTransaction(
+            id: id, originalId: id, productId: "pro_yearly", kind: .autoRenewable,
+            purchaseDate: BillingFixtures.now, expirationDate: BillingFixtures.now.addingTimeInterval(86_400),
+            revocationDate: nil, isUpgraded: false, periodType: .normal, signedTransaction: "jws.\(id).sig"
+        )
+    }
+
+    func testPurchaseIntentIsSentAndKeptWhenQueued() async throws {
+        let transaction = newPurchase("2000000000000001")
+        let transport = MockBillingTransport.ok(BillingFixtures.customerJSON(appUserId: "user_1"))
+        let queue = env.queue()
+        let storage = env.storage()
+        storage.loggedInAppUserId = "user_1"
+        let engine = env.engine(transport: transport, appUserId: "user_1", storage: storage, queue: queue)
+        let intent = try await engine.beginPurchase(productId: "pro_yearly")
+        _ = await engine.process(BillingFixtures.update(transaction, counter: FinishCounter()), initiator: "user_1", intent: intent)
+        let bought = try XCTUnwrap(transport.requests(to: purchasesPath).last?.jsonBody)
+        XCTAssertEqual(bought["purchase"] as? Bool, true)
+        XCTAssertNil(bought["restore"])
+
+        transport.setHandler { _ in throw AppReferBillingError.network("offline") }
+        let second = try await engine.beginPurchase(productId: "pro_yearly")
+        _ = await engine.process(BillingFixtures.update(newPurchase("2000000000000002"), counter: FinishCounter()), initiator: "user_1", intent: second)
+        XCTAssertEqual(queue.entries.first?.purchase, true)
+        XCTAssertEqual(env.queue().entries.first?.purchase, true, "persisted")
     }
 
     func testRestoreSendsRestoreTrueAndKeepsItWhenQueued() async throws {
@@ -144,6 +173,26 @@ final class BillingReviewFixesTests: XCTestCase {
         await engine.drainQueue()
         let body = try XCTUnwrap(transport.requests(to: purchasesPath).last?.jsonBody)
         XCTAssertNil(body["restore"])
+    }
+
+    func testQueuedRestoreKeepsItsBuyerWhenPurchaseRedeliveryArrives() {
+        let queue = env.queue()
+        queue.add(PendingPurchase(transactionId: "t1", productId: "p", appUserId: "C", appreferId: nil,
+                                  signedTransaction: "jws", enqueuedAt: BillingFixtures.now, attempts: 0, restore: true))
+        queue.add(PendingPurchase(transactionId: "t1", productId: "p", appUserId: "B", appreferId: nil,
+                                  signedTransaction: "jws", enqueuedAt: BillingFixtures.now, attempts: 0, purchase: true))
+        XCTAssertEqual(queue.entries.first?.appUserId, "C")
+        XCTAssertEqual(queue.entries.first?.restore, true)
+    }
+
+    func testQueuedPurchaseIntentKeepsItsBuyerOverEarlierBackgroundEntry() {
+        let queue = env.queue()
+        queue.add(PendingPurchase(transactionId: "t1", productId: "p", appUserId: "A", appreferId: nil,
+                                  signedTransaction: "jws", enqueuedAt: BillingFixtures.now, attempts: 0))
+        queue.add(PendingPurchase(transactionId: "t1", productId: "p", appUserId: "B", appreferId: nil,
+                                  signedTransaction: "jws", enqueuedAt: BillingFixtures.now, attempts: 0, purchase: true))
+        XCTAssertEqual(queue.entries.first?.appUserId, "B")
+        XCTAssertEqual(queue.entries.first?.purchase, true)
     }
 
     func testRequeuingARestoreKeepsTheRestoreFlag() {

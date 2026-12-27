@@ -115,9 +115,10 @@ struct BillingAPIClient: Sendable {
     enum Endpoint: Equatable {
         case createCustomer(appUserId: String, appreferId: String?, attributes: [String: String])
         case getCustomer(appUserId: String)
-        /// `restore` is true only for Restore Purchases: it lets the server move a purchase
-        /// that already belongs to another app user to this one.
-        case purchase(appUserId: String, appreferId: String?, signedTransaction: String, attributes: [String: String], restore: Bool, presentedOfferingContext: PresentedOfferingContext? = nil, bucketId: String? = nil)
+        /// `restore` is true only for Restore Purchases: it lets the server move any owned
+        /// purchase to this user. `purchase` marks a purchase
+        /// the user started; it may move ownership only for a new transaction after expiry.
+        case purchase(appUserId: String, appreferId: String?, signedTransaction: String, attributes: [String: String], restore: Bool, purchase: Bool = false, presentedOfferingContext: PresentedOfferingContext? = nil, bucketId: String? = nil)
         case identify(anonymousId: String, appUserId: String, link: Bool = true)
         case offerings(body: [String: String], known: [String: String]?)
     }
@@ -189,7 +190,7 @@ struct BillingAPIClient: Sendable {
             path = "/api/billing/v1/customers"
             method = "GET"
             query = [URLQueryItem(name: "appUserId", value: appUserId)]
-        case let .purchase(appUserId, appreferId, signedTransaction, attributes, restore, context, bucketId):
+        case let .purchase(appUserId, appreferId, signedTransaction, attributes, restore, purchaseIntent, context, bucketId):
             path = "/api/billing/v1/purchases"
             var b: [String: Any] = [
                 "appUserId": appUserId,
@@ -199,6 +200,7 @@ struct BillingAPIClient: Sendable {
             if let appreferId { b["appreferId"] = appreferId }
             if !attributes.isEmpty { b["attributes"] = attributes }
             if restore { b["restore"] = true }
+            if purchaseIntent { b["purchase"] = true }
             if let context { b["presentedOfferingContext"] = context.dictionary }
             if let bucketId { b["bucketId"] = bucketId }
             body = b

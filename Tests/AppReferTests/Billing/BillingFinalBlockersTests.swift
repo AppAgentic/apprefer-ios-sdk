@@ -43,6 +43,7 @@ final class BillingFinalBlockersTests: XCTestCase {
         let renewal = BillingFixtures.transaction() // originalId != id
         _ = await engine.process(BillingFixtures.update(renewal, counter: FinishCounter()), initiator: "user_a", intent: intent)
         XCTAssertEqual(transport.requests(to: purchasesPath).last?.jsonBody?["appUserId"] as? String, "user_a", "owner from the initiator")
+        XCTAssertEqual(transport.requests(to: purchasesPath).last?.jsonBody?["purchase"] as? Bool, true, "the sheet started this purchase")
         XCTAssertEqual(PurchaseIntentStore(fileURL: intentsURL).intents, [intent], "renewal recorded, intent kept")
 
         // The real new purchase still consumes it.
