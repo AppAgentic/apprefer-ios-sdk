@@ -534,6 +534,33 @@ if AppRefer.support.handleNotification(response.notification.request.content.use
 
 Customers can attach up to four screenshots per message; they are compressed on the device (about 1600 px, under 700 KB) and uploaded straight to storage. The chat checks for replies only while it's open.
 
+### Unread badge, and reply notifications the customer turns on (unreleased)
+
+```swift
+// A badge that survives an outage: the last count AppRefer confirmed for this customer.
+AppRefer.support.onUnreadChange = { count in badge = count }
+badge = AppRefer.support.lastUnreadCount ?? 0
+_ = try? await AppRefer.support.refreshUnread()          // on launch and when the app comes back
+
+// "Tell me when you reply" in the chat. It shows only while a notification could reach them.
+AppRefer.support.replyAlerts = .off                      // .off, .on, .blocked (off in Settings) or .unavailable
+AppRefer.support.onReplyAlertsChange = { on in
+    guard on else { AppRefer.support.replyAlerts = .off; return await AppRefer.support.disableReplyNotifications() }
+    // Ask for permission here, get the APNs token, then:
+    let done = (try? await AppRefer.support.enableReplyNotifications(deviceToken: token)) ?? false
+    AppRefer.support.replyAlerts = done ? .on : .off
+}
+
+// Open a tapped reply only when it belongs to whoever is signed in now.
+if let id = AppReferSupport.conversationId(in: userInfo) {
+    let mine = (try? await AppRefer.support.owns(conversationId: id)) ?? false
+    AppRefer.support.open(conversationId: mine ? id : nil)
+}
+```
+
+`AppRefer.reset()` and `clearIdentity()` clear the count, the choice and the registration. Set
+`replyAlerts` again for the next customer.
+
 ### Your own "Report a problem" form (0.14.0)
 
 Attach your app's own data to a new conversation, for your team, the AI assistant and the team

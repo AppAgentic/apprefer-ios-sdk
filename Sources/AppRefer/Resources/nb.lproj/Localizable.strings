@@ -338,3 +338,55 @@
 "support.testimonial.withdraw" = "Stopp offentlig bruk";
 /* VoiceOver/TalkBack label of the preview. */
 "support.testimonial.a11y.preview" = "Bildet eller videoen du valgte";
+/* Native support replies */
+"support.alerts.offer" = "Gi meg beskjed når dere svarer";
+/* Native support replies */
+"support.alerts.title" = "Når vi svarer";
+/* Native support replies */
+"support.alerts.always" = "Svar vises alltid her i chatten.";
+/* Native support replies */
+"support.alerts.push" = "Send et varsel";
+/* Native support replies */
+"support.alerts.push.hint" = "Varselet viser bare at du har fått svar, aldri innholdet.";
+/* Native support replies */
+"support.alerts.push.blocked" = "Varsler er slått av. Trykk for å åpne Innstillinger.";
+/* Native support replies */
+"support.thread.gone" = "Denne samtalen er ikke tilgjengelig her.";
+/* Native support replies */
+"support.thread.retry" = "Prøv igjen";
+/* Native support replies */
+"support.email.offer" = "Send meg e-post hvis jeg overser et svar";
+/* Native support replies */
+"support.email.on" = "Påminnelser på e-post er slått på";
+/* Native support replies */
+"support.email.turnOff" = "Slå av";
+/* Native support replies */
+"support.email.enterCode" = "Skriv inn koden vi sendte deg på e-post";
+/* Native support replies */
+"support.email.address.body" = "Vi sender deg en sekssifret kode på e-post for å sjekke at adressen er din.";
+/* Native support replies */
+"support.email.address.hint" = "E-postadressen din";
+/* Native support replies */
+"support.email.address.send" = "Send kode";
+/* Native support replies */
+"support.email.code.body" = "Skriv inn den sekssifrede koden vi sendte deg på e-post. Den er gyldig i 10 minutter.";
+/* Native support replies */
+"support.email.code.hint" = "Sekssifret kode";
+/* Native support replies */
+"support.email.code.confirm" = "Bekreft";
+/* Native support replies */
+"support.email.code.otherAddress" = "Bruk en annen adresse";
+/* Native support replies */
+"support.email.error.address" = "Sjekk e-postadressen.";
+/* Native support replies */
+"support.email.error.refused" = "Vi kan ikke sende e-post til den adressen.";
+/* Native support replies */
+"support.email.error.code" = "Koden virket ikke. Sjekk den og prøv igjen.";
+/* Native support replies */
+"support.email.error.expired" = "Koden er ikke lenger gyldig. Be om en ny.";
+/* Native support replies */
+"support.email.title" = "Svar på e-post";
+/* Native support replies */
+"support.email.cancel" = "Avbryt";
+/* Native support replies */
+"support.email.unsure" = "Det kan hende du ikke får svar på e-post akkurat nå";

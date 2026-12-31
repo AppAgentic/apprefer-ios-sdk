@@ -1,3 +1,13 @@
+## Unreleased
+
+- Support unread: `refreshUnread()` (throws when it can't be confirmed), `lastUnreadCount` and `onUnreadChange`. The last confirmed count is kept on the device, so an outage or a restart no longer reads as zero, and it is cleared when the session ends. `unreadCount()` returns that last count on failure and no longer starts a session for someone who never opened Support.
+- Support replies: `AppReferSupport.conversationId(in:)` reads a reply notification, `owns(conversationId:)` checks it belongs to the current customer without marking it read, and `visibleConversationId` says which one is on screen. A conversation the customer doesn't own shows "not available" with no message field; a failed load offers Try again.
+- Reply notifications as the customer's choice: `replyAlerts`, `onReplyAlertsChange`, `enableReplyNotifications(deviceToken:)` and `disableReplyNotifications()`. The last choice always wins; turning off while offline is finished on a later launch. If the server replaces the session, the device is registered again on the new one.
+- Replies by email: where AppRefer offers it for the session, the chat lets the customer add an address, confirm it with a 6-digit code and turn it off. The address is never filled in or returned.
+- The line under a sent message promises a notification only when this device is registered and notifications are allowed, an email only when one will be sent, and otherwise (also while unknown) says the reply appears in the chat.
+- `status()` sends the customer's session when there is one, because delivery can depend on it.
+- Reply settings are translated into all 35 SDK languages; `AppRefer.support.strings` can override it.
+
 ## 0.16.0
 
 - A purchase started in the app sends its purchase intent (`purchase: true`). When it is a new transaction after the previous period ended, AppRefer moves ownership to that buyer, so buying again after an account switch lands on the right customer. `Transaction.updates` and automatic renewals never move ownership; `restorePurchases()` can still move any purchase. Retry queues keep the intent.

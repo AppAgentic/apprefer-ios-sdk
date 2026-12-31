@@ -340,3 +340,55 @@
 "support.testimonial.withdraw" = "Parar a utilização pública";
 /* VoiceOver/TalkBack label of the preview. */
 "support.testimonial.a11y.preview" = "A fotografia ou o vídeo que escolheste";
+/* Native support replies */
+"support.alerts.offer" = "Avisem-me quando responderem";
+/* Native support replies */
+"support.alerts.title" = "Quando respondermos";
+/* Native support replies */
+"support.alerts.always" = "As respostas aparecem sempre aqui no chat.";
+/* Native support replies */
+"support.alerts.push" = "Enviar uma notificação";
+/* Native support replies */
+"support.alerts.push.hint" = "A notificação apenas indica que recebeu uma resposta, sem mostrar o conteúdo.";
+/* Native support replies */
+"support.alerts.push.blocked" = "As notificações estão desativadas. Toque para abrir as Definições.";
+/* Native support replies */
+"support.thread.gone" = "Esta conversa não está disponível aqui.";
+/* Native support replies */
+"support.thread.retry" = "Tentar novamente";
+/* Native support replies */
+"support.email.offer" = "Enviem-me um email se me escapar uma resposta";
+/* Native support replies */
+"support.email.on" = "Os lembretes por email estão ativos";
+/* Native support replies */
+"support.email.turnOff" = "Desativar";
+/* Native support replies */
+"support.email.enterCode" = "Introduza o código que enviámos por email";
+/* Native support replies */
+"support.email.address.body" = "Vamos enviar-lhe um código de 6 dígitos por email para confirmar que o endereço é seu.";
+/* Native support replies */
+"support.email.address.hint" = "O seu endereço de email";
+/* Native support replies */
+"support.email.address.send" = "Enviar código";
+/* Native support replies */
+"support.email.code.body" = "Introduza o código de 6 dígitos que enviámos por email. É válido durante 10 minutos.";
+/* Native support replies */
+"support.email.code.hint" = "Código de 6 dígitos";
+/* Native support replies */
+"support.email.code.confirm" = "Confirmar";
+/* Native support replies */
+"support.email.code.otherAddress" = "Usar outro endereço";
+/* Native support replies */
+"support.email.error.address" = "Verifique o endereço de email.";
+/* Native support replies */
+"support.email.error.refused" = "Não podemos enviar emails para esse endereço.";
+/* Native support replies */
+"support.email.error.code" = "O código não funcionou. Verifique-o e tente novamente.";
+/* Native support replies */
+"support.email.error.expired" = "Este código já não é válido. Peça um novo.";
+/* Native support replies */
+"support.email.title" = "Respostas por email";
+/* Native support replies */
+"support.email.cancel" = "Cancelar";
+/* Native support replies */
+"support.email.unsure" = "É possível que de momento não receba as respostas por email";

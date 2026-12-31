@@ -102,6 +102,10 @@ public final class AppReferSupport {
             // Offer-card receipts made offline go out when the app is back.
             Task { await SupportAPI.shared.flushOfferReceipts() }
         }
+        SupportUnreadStore.shared.observe {
+            // The value is read once back on the main actor, so the newest one always wins.
+            Task { @MainActor in AppReferSupport.shared.unreadChanged() }
+        }
     }
 
     /// Start Support without attribution, device signals or product analytics.
@@ -116,6 +120,8 @@ public final class AppReferSupport {
         SupportOfferReceipts.shared.clear()
         // A capture screen belongs to the account being retired: close it (its calls are cancelled too).
         AppReferTestimonials.shared.reset()
+        SupportReplyOptions.shared.reset()
+        visibleConversationId = nil
         presented?.dismiss(animated: false)
         presented = nil
     }
@@ -178,6 +184,8 @@ public final class AppReferSupport {
 
     /// Opens the help chat over the current screen, optionally on one conversation.
     public func open(conversationId: String? = nil) {
+        // Already reading it: keep what they're typing.
+        if let conversationId, conversationId == visibleConversationId { return }
         present(AppReferSupportView(conversationId: conversationId))
     }
 
@@ -253,21 +261,93 @@ public final class AppReferSupport {
         let hex = deviceToken.map { String(format: "%02x", $0) }.joined()
         let sandbox = effectivePushEnvironment == .sandbox
         let epoch = SupportAPI.shared.actionGeneration
-        Task { try? await SupportAPI.shared.registerPushToken(hex, sandbox: sandbox, generation: epoch) }
+        Task { try? await SupportAPI.shared.enablePush(hex, sandbox: sandbox, generation: epoch) }
     }
 
-    /// True (and opens the conversation) when a notification is a support reply.
+    // MARK: Reply notifications the customer turns on
+
+    /// The notification choice in the chat ("When we reply"). Tell the SDK what is true for this
+    /// customer now; it shows the choice only while `onReplyAlertsChange` is set and a
+    /// notification could be sent to them (`status().pushReady`). Cleared by `AppRefer.reset()`
+    /// and `clearIdentity()`.
+    public var replyAlerts: AppReferSupportReplyAlerts {
+        get { SupportReplyOptions.shared.alerts }
+        set {
+            guard newValue != SupportReplyOptions.shared.alerts else { return }
+            SupportReplyOptions.shared.alerts = newValue
+        }
+    }
+    /// The customer switched reply notifications on or off in the chat. Ask for permission and
+    /// call `enableReplyNotifications(deviceToken:)`, or `disableReplyNotifications()`, then set
+    /// `replyAlerts` to the outcome before returning.
+    public var onReplyAlertsChange: (@MainActor (Bool) async -> Void)?
+
+    /// Registers this device for reply notifications and reports whether AppRefer took it: false
+    /// when they aren't offered to this customer. Throws when it couldn't be confirmed (try
+    /// again later). The last on or off choice always wins, whatever order the answers come in.
+    public func enableReplyNotifications(deviceToken: Data) async throws -> Bool {
+        let hex = deviceToken.map { String(format: "%02x", $0) }.joined()
+        do {
+            try await SupportAPI.shared.enablePush(hex, sandbox: effectivePushEnvironment == .sandbox, generation: SupportAPI.shared.actionGeneration)
+            return true
+        } catch let error as AppReferSupportError where error.status == 403 {
+            return false
+        }
+    }
+
+    /// Stops reply notifications on this device. Takes effect here at once; if the server can't
+    /// be reached it is told on a later launch.
+    public func disableReplyNotifications() async {
+        await SupportAPI.shared.disablePush()
+    }
+
+    // MARK: Opening a reply
+
+    /// The conversation a support reply notification is about, or nil for any other notification.
+    /// It doesn't show the customer owns it: check with `owns(conversationId:)`, or call
+    /// `handleNotification(_:)`, which opens it only if they do.
+    nonisolated public static func conversationId(in userInfo: [AnyHashable: Any]) -> String? {
+        SupportNotification.conversationId(userInfo)
+    }
+
+    /// Whether the current customer's session owns this conversation. Doesn't mark it read and
+    /// never starts a session. Throws when it can't be confirmed (offline, locked device).
+    public func owns(conversationId: String, requiringUnread: Bool = false) async throws -> Bool {
+        try await SupportAPI.shared.ownsConversation(conversationId, requiringUnread: requiringUnread)
+    }
+
+    /// The conversation on screen now, if any.
+    public internal(set) var visibleConversationId: String?
+
+    /// True (and opens the conversation) when a notification is a support reply. A conversation
+    /// that isn't the current customer's shows as not available.
     @discardableResult
     public func handleNotification(_ userInfo: [AnyHashable: Any]) -> Bool {
-        guard let payload = userInfo["apprefer"] as? [String: Any], payload["type"] as? String == "support_reply" else { return false }
-        open(conversationId: payload["conversationId"] as? String)
+        guard SupportNotification.isReply(userInfo) else { return false }
+        open(conversationId: SupportNotification.conversationId(userInfo))
         return true
     }
 
-    /// Unread team replies across the customer's conversations (for a badge).
+    // MARK: Unread
+
+    /// Unread team replies across the customer's conversations (for a badge). When the server
+    /// can't be reached this is the last count it confirmed. Never starts a session.
     public func unreadCount() async -> Int {
-        ((try? await SupportAPI.shared.conversations()) ?? []).reduce(0) { $0 + $1.unread }
+        (try? await SupportAPI.shared.refreshUnread()) ?? lastUnreadCount ?? 0
     }
+
+    /// The same, but throws when the count can't be confirmed.
+    public func refreshUnread() async throws -> Int { try await SupportAPI.shared.refreshUnread() }
+
+    /// The last count the server confirmed for this customer, kept across launches; nil when
+    /// none is known. Cleared by `AppRefer.reset()` and `clearIdentity()`.
+    public var lastUnreadCount: Int? { SupportUnreadStore.shared.total }
+
+    /// Runs when the count changes: a new reply seen by the chat or a refresh, a conversation
+    /// read, or 0 when the account is removed.
+    public var onUnreadChange: (@MainActor (Int) -> Void)?
+
+    func unreadChanged() { onUnreadChange?(lastUnreadCount ?? 0) }
 
     var appName: String {
         Bundle.main.infoDictionary?["CFBundleDisplayName"] as? String

@@ -340,3 +340,55 @@
 "support.testimonial.withdraw" = "הפסקת שימוש פומבי";
 /* VoiceOver/TalkBack label of the preview. */
 "support.testimonial.a11y.preview" = "התמונה או הסרטון שבחרתם";
+/* Native support replies */
+"support.alerts.offer" = "עדכנו אותי כשתענו";
+/* Native support replies */
+"support.alerts.title" = "כשנענה";
+/* Native support replies */
+"support.alerts.always" = "התשובות תמיד מופיעות כאן בצ׳אט.";
+/* Native support replies */
+"support.alerts.push" = "שליחת התראה";
+/* Native support replies */
+"support.alerts.push.hint" = "ההתראה רק מודיעה שהתקבלה תשובה, בלי להציג את התוכן שלה.";
+/* Native support replies */
+"support.alerts.push.blocked" = "ההתראות כבויות. לחיצה כאן תפתח את ההגדרות.";
+/* Native support replies */
+"support.thread.gone" = "השיחה הזו לא זמינה כאן.";
+/* Native support replies */
+"support.thread.retry" = "ניסיון נוסף";
+/* Native support replies */
+"support.email.offer" = "שלחו לי מייל אם פספסתי תשובה";
+/* Native support replies */
+"support.email.on" = "תזכורות במייל מופעלות";
+/* Native support replies */
+"support.email.turnOff" = "כיבוי";
+/* Native support replies */
+"support.email.enterCode" = "יש להזין את הקוד ששלחנו במייל";
+/* Native support replies */
+"support.email.address.body" = "נשלח לך קוד בן 6 ספרות במייל כדי לוודא שכתובת המייל שייכת לך.";
+/* Native support replies */
+"support.email.address.hint" = "כתובת המייל שלך";
+/* Native support replies */
+"support.email.address.send" = "שליחת קוד";
+/* Native support replies */
+"support.email.code.body" = "יש להזין את הקוד בן 6 הספרות ששלחנו במייל. הקוד תקף ל־10 דקות.";
+/* Native support replies */
+"support.email.code.hint" = "קוד בן 6 ספרות";
+/* Native support replies */
+"support.email.code.confirm" = "אישור";
+/* Native support replies */
+"support.email.code.otherAddress" = "שימוש בכתובת אחרת";
+/* Native support replies */
+"support.email.error.address" = "כדאי לבדוק את כתובת המייל.";
+/* Native support replies */
+"support.email.error.refused" = "אין לנו אפשרות לשלוח מייל לכתובת הזו.";
+/* Native support replies */
+"support.email.error.code" = "הקוד לא התקבל. כדאי לבדוק אותו ולנסות שוב.";
+/* Native support replies */
+"support.email.error.expired" = "הקוד כבר לא תקף. יש לבקש קוד חדש.";
+/* Native support replies */
+"support.email.title" = "תשובות במייל";
+/* Native support replies */
+"support.email.cancel" = "ביטול";
+/* Native support replies */
+"support.email.unsure" = "ייתכן שכרגע לא יגיעו אליך תשובות במייל";

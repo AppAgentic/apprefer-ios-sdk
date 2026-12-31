@@ -242,11 +242,16 @@ extension SupportAPI {
     }
 
     /// Support readiness for this app, kept for as long as the server's Cache-Control
-    /// `max-age` allows (5 minutes when every configured channel is verified, else 30 s).
+    /// `max-age` allows (5 minutes when every configured channel is verified, else 30 s). It
+    /// carries the customer's session when there is one, because delivery can depend on it;
+    /// asking never starts a session.
     func supportStatus() async throws -> AppReferSupportStatus {
-        let key = currentApiKey ?? ""
+        let epoch = actionGeneration
+        let bearer = try? storedSession()
+        let key = [currentApiKey ?? "", bearer ?? ""].joined(separator: "|")
         if let cached = statusCache[key], cached.expiresAt > now() { return cached.value }
-        let (data, response) = try await publicGet("/api/support/v1/status")
+        let (data, response) = try await publicGet("/api/support/v1/status", session: bearer)
+        guard epoch == actionGeneration else { throw CancellationError() }
         let status = try JSONDecoder().decode(AppReferSupportStatus.self, from: data)
         let at = now()
         let age = Self.maxAge(response.value(forHTTPHeaderField: "Cache-Control")) ?? 30

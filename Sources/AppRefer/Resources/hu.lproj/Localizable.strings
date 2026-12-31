@@ -338,3 +338,55 @@
 "support.testimonial.withdraw" = "Nyilvános használat leállítása";
 /* VoiceOver/TalkBack label of the preview. */
 "support.testimonial.a11y.preview" = "A kiválasztott fotó vagy videó";
+/* Native support replies */
+"support.alerts.offer" = "Kérek értesítést, ha válasz érkezik";
+/* Native support replies */
+"support.alerts.title" = "Amikor válaszolunk";
+/* Native support replies */
+"support.alerts.always" = "A válaszok mindig megjelennek itt, a csevegésben.";
+/* Native support replies */
+"support.alerts.push" = "Értesítés küldése";
+/* Native support replies */
+"support.alerts.push.hint" = "Az értesítés csak azt jelzi, hogy válasz érkezett. A tartalmát sosem mutatja meg.";
+/* Native support replies */
+"support.alerts.push.blocked" = "Az értesítések ki vannak kapcsolva. Koppints ide a Beállítások megnyitásához.";
+/* Native support replies */
+"support.thread.gone" = "Ez a beszélgetés itt nem érhető el.";
+/* Native support replies */
+"support.thread.retry" = "Újra";
+/* Native support replies */
+"support.email.offer" = "Kérek e-mailt, ha nem veszek észre egy választ";
+/* Native support replies */
+"support.email.on" = "Az e-mailes emlékeztetők be vannak kapcsolva";
+/* Native support replies */
+"support.email.turnOff" = "Kikapcsolás";
+/* Native support replies */
+"support.email.enterCode" = "Írd be az e-mailben kapott kódot";
+/* Native support replies */
+"support.email.address.body" = "E-mailben küldünk egy 6 számjegyű kódot, hogy ellenőrizzük, a cím a tiéd-e.";
+/* Native support replies */
+"support.email.address.hint" = "E-mail-címed";
+/* Native support replies */
+"support.email.address.send" = "Kód küldése";
+/* Native support replies */
+"support.email.code.body" = "Írd be az e-mailben kapott 6 számjegyű kódot. A kód 10 percig érvényes.";
+/* Native support replies */
+"support.email.code.hint" = "6 számjegyű kód";
+/* Native support replies */
+"support.email.code.confirm" = "Megerősítés";
+/* Native support replies */
+"support.email.code.otherAddress" = "Másik cím használata";
+/* Native support replies */
+"support.email.error.address" = "Ellenőrizd az e-mail-címet.";
+/* Native support replies */
+"support.email.error.refused" = "Erre a címre nem tudunk e-mailt küldeni.";
+/* Native support replies */
+"support.email.error.code" = "A kód nem működött. Ellenőrizd, és próbáld újra.";
+/* Native support replies */
+"support.email.error.expired" = "Ez a kód már nem érvényes. Kérj újat.";
+/* Native support replies */
+"support.email.title" = "Válaszok e-mailben";
+/* Native support replies */
+"support.email.cancel" = "Mégse";
+/* Native support replies */
+"support.email.unsure" = "Lehet, hogy most nem kapod meg e-mailben a válaszokat";

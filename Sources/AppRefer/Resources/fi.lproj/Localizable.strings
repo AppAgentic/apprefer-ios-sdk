@@ -338,3 +338,55 @@
 "support.testimonial.withdraw" = "Lopeta julkinen käyttö";
 /* VoiceOver/TalkBack label of the preview. */
 "support.testimonial.a11y.preview" = "Valitsemasi kuva tai video";
+/* Native support replies */
+"support.alerts.offer" = "Ilmoita, kun saan vastauksen";
+/* Native support replies */
+"support.alerts.title" = "Kun vastaamme";
+/* Native support replies */
+"support.alerts.always" = "Vastaukset näkyvät aina täällä chatissa.";
+/* Native support replies */
+"support.alerts.push" = "Lähetä ilmoitus";
+/* Native support replies */
+"support.alerts.push.hint" = "Ilmoitus kertoo vain, että olet saanut vastauksen. Sen sisältöä ei näytetä.";
+/* Native support replies */
+"support.alerts.push.blocked" = "Ilmoitukset eivät ole käytössä. Avaa asetukset napauttamalla.";
+/* Native support replies */
+"support.thread.gone" = "Tämä keskustelu ei ole saatavilla täällä.";
+/* Native support replies */
+"support.thread.retry" = "Yritä uudelleen";
+/* Native support replies */
+"support.email.offer" = "Lähetä sähköpostia, jos en huomaa vastausta";
+/* Native support replies */
+"support.email.on" = "Sähköpostimuistutukset ovat käytössä";
+/* Native support replies */
+"support.email.turnOff" = "Poista käytöstä";
+/* Native support replies */
+"support.email.enterCode" = "Syötä sähköpostitse lähettämämme koodi";
+/* Native support replies */
+"support.email.address.body" = "Lähetämme sähköpostiisi 6-numeroisen koodin varmistaaksemme, että osoite on sinun.";
+/* Native support replies */
+"support.email.address.hint" = "Sähköpostiosoitteesi";
+/* Native support replies */
+"support.email.address.send" = "Lähetä koodi";
+/* Native support replies */
+"support.email.code.body" = "Syötä sähköpostitse lähettämämme 6-numeroinen koodi. Se on voimassa 10 minuuttia.";
+/* Native support replies */
+"support.email.code.hint" = "6-numeroinen koodi";
+/* Native support replies */
+"support.email.code.confirm" = "Vahvista";
+/* Native support replies */
+"support.email.code.otherAddress" = "Käytä toista osoitetta";
+/* Native support replies */
+"support.email.error.address" = "Tarkista sähköpostiosoite.";
+/* Native support replies */
+"support.email.error.refused" = "Emme voi lähettää sähköpostia tähän osoitteeseen.";
+/* Native support replies */
+"support.email.error.code" = "Koodi ei toiminut. Tarkista se ja yritä uudelleen.";
+/* Native support replies */
+"support.email.error.expired" = "Koodi ei ole enää voimassa. Pyydä uusi koodi.";
+/* Native support replies */
+"support.email.title" = "Vastaukset sähköpostitse";
+/* Native support replies */
+"support.email.cancel" = "Peruuta";
+/* Native support replies */
+"support.email.unsure" = "Vastaukset eivät ehkä juuri nyt tule perille sähköpostitse";

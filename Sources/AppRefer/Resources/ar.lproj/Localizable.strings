@@ -346,3 +346,55 @@
 "support.testimonial.withdraw" = "إيقاف الاستخدام العام";
 /* VoiceOver/TalkBack label of the preview. */
 "support.testimonial.a11y.preview" = "الصورة أو الفيديو الذي اخترته";
+/* Native support replies */
+"support.alerts.offer" = "أخبروني عند الرد";
+/* Native support replies */
+"support.alerts.title" = "عندما نردّ";
+/* Native support replies */
+"support.alerts.always" = "تظهر الردود دائمًا هنا في الدردشة.";
+/* Native support replies */
+"support.alerts.push" = "إرسال إشعار";
+/* Native support replies */
+"support.alerts.push.hint" = "يخبرك الإشعار بوصول رد من دون عرض محتواه.";
+/* Native support replies */
+"support.alerts.push.blocked" = "الإشعارات متوقفة. اضغط لفتح الإعدادات.";
+/* Native support replies */
+"support.thread.gone" = "هذه المحادثة غير متاحة هنا.";
+/* Native support replies */
+"support.thread.retry" = "إعادة المحاولة";
+/* Native support replies */
+"support.email.offer" = "راسلوني بالبريد الإلكتروني إذا فاتني رد";
+/* Native support replies */
+"support.email.on" = "التذكيرات بالبريد الإلكتروني مفعّلة";
+/* Native support replies */
+"support.email.turnOff" = "إيقاف";
+/* Native support replies */
+"support.email.enterCode" = "أدخل الرمز الذي أرسلناه إلى بريدك الإلكتروني";
+/* Native support replies */
+"support.email.address.body" = "سنرسل إليك رمزًا من 6 أرقام بالبريد الإلكتروني للتأكد من أن العنوان يخصك.";
+/* Native support replies */
+"support.email.address.hint" = "عنوان بريدك الإلكتروني";
+/* Native support replies */
+"support.email.address.send" = "إرسال الرمز";
+/* Native support replies */
+"support.email.code.body" = "أدخل الرمز المكوّن من 6 أرقام الذي أرسلناه إلى بريدك الإلكتروني. الرمز صالح لمدة 10 دقائق.";
+/* Native support replies */
+"support.email.code.hint" = "رمز من 6 أرقام";
+/* Native support replies */
+"support.email.code.confirm" = "تأكيد";
+/* Native support replies */
+"support.email.code.otherAddress" = "استخدام عنوان آخر";
+/* Native support replies */
+"support.email.error.address" = "تحقق من عنوان البريد الإلكتروني.";
+/* Native support replies */
+"support.email.error.refused" = "لا يمكننا إرسال بريد إلكتروني إلى هذا العنوان.";
+/* Native support replies */
+"support.email.error.code" = "لم يُقبل الرمز. تحقق منه وحاول مرة أخرى.";
+/* Native support replies */
+"support.email.error.expired" = "لم يعد الرمز صالحًا. اطلب رمزًا جديدًا.";
+/* Native support replies */
+"support.email.title" = "الردود بالبريد الإلكتروني";
+/* Native support replies */
+"support.email.cancel" = "إلغاء";
+/* Native support replies */
+"support.email.unsure" = "قد لا تصلك الردود عبر البريد الإلكتروني حاليًا";

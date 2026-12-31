@@ -336,3 +336,55 @@
 "support.testimonial.withdraw" = "公開利用を停止";
 /* VoiceOver/TalkBack label of the preview. */
 "support.testimonial.a11y.preview" = "選択した写真または動画";
+/* Native support replies */
+"support.alerts.offer" = "返信が届いたら知らせる";
+/* Native support replies */
+"support.alerts.title" = "返信が届いたとき";
+/* Native support replies */
+"support.alerts.always" = "返信はいつでもこのチャットで確認できます。";
+/* Native support replies */
+"support.alerts.push" = "通知を送る";
+/* Native support replies */
+"support.alerts.push.hint" = "返信が届いたことだけをお知らせします。返信内容は表示されません。";
+/* Native support replies */
+"support.alerts.push.blocked" = "通知はオフです。タップして設定を開きます。";
+/* Native support replies */
+"support.thread.gone" = "この会話はここでは表示できません。";
+/* Native support replies */
+"support.thread.retry" = "もう一度試す";
+/* Native support replies */
+"support.email.offer" = "返信を見逃したらメールで知らせる";
+/* Native support replies */
+"support.email.on" = "メールでのリマインダーはオンです";
+/* Native support replies */
+"support.email.turnOff" = "オフにする";
+/* Native support replies */
+"support.email.enterCode" = "メールでお送りしたコードを入力してください";
+/* Native support replies */
+"support.email.address.body" = "ご本人のメールアドレスであることを確認するため、6桁のコードをメールでお送りします。";
+/* Native support replies */
+"support.email.address.hint" = "メールアドレス";
+/* Native support replies */
+"support.email.address.send" = "コードを送信";
+/* Native support replies */
+"support.email.code.body" = "メールでお送りした6桁のコードを入力してください。コードは10分間有効です。";
+/* Native support replies */
+"support.email.code.hint" = "6桁のコード";
+/* Native support replies */
+"support.email.code.confirm" = "確認";
+/* Native support replies */
+"support.email.code.otherAddress" = "別のメールアドレスを使う";
+/* Native support replies */
+"support.email.error.address" = "メールアドレスを確認してください。";
+/* Native support replies */
+"support.email.error.refused" = "このアドレスにはメールを送信できません。";
+/* Native support replies */
+"support.email.error.code" = "コードが認証されませんでした。確認してもう一度お試しください。";
+/* Native support replies */
+"support.email.error.expired" = "このコードは無効になりました。新しいコードをリクエストしてください。";
+/* Native support replies */
+"support.email.title" = "メールでの返信";
+/* Native support replies */
+"support.email.cancel" = "キャンセル";
+/* Native support replies */
+"support.email.unsure" = "現在、返信がメールで届かない場合があります";

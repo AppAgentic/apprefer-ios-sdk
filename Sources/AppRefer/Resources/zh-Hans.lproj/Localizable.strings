@@ -336,3 +336,55 @@
 "support.testimonial.withdraw" = "停止公开使用";
 /* VoiceOver/TalkBack label of the preview. */
 "support.testimonial.a11y.preview" = "你选择的照片或视频";
+/* Native support replies */
+"support.alerts.offer" = "收到回复时通知我";
+/* Native support replies */
+"support.alerts.title" = "当我们回复时";
+/* Native support replies */
+"support.alerts.always" = "所有回复都会显示在这个聊天窗口里。";
+/* Native support replies */
+"support.alerts.push" = "发送通知";
+/* Native support replies */
+"support.alerts.push.hint" = "通知只会提示你有新回复，不会显示回复内容。";
+/* Native support replies */
+"support.alerts.push.blocked" = "通知已关闭。轻点以打开设置。";
+/* Native support replies */
+"support.thread.gone" = "此处无法查看该对话。";
+/* Native support replies */
+"support.thread.retry" = "重试";
+/* Native support replies */
+"support.email.offer" = "如果我错过了回复，请发邮件提醒我";
+/* Native support replies */
+"support.email.on" = "邮件提醒已开启";
+/* Native support replies */
+"support.email.turnOff" = "关闭";
+/* Native support replies */
+"support.email.enterCode" = "输入我们通过邮件发送的验证码";
+/* Native support replies */
+"support.email.address.body" = "我们会向你的邮箱发送 6 位数字验证码，以确认该邮箱属于你。";
+/* Native support replies */
+"support.email.address.hint" = "你的邮箱地址";
+/* Native support replies */
+"support.email.address.send" = "发送验证码";
+/* Native support replies */
+"support.email.code.body" = "请输入邮件中的 6 位数字验证码。验证码在 10 分钟内有效。";
+/* Native support replies */
+"support.email.code.hint" = "6 位数字验证码";
+/* Native support replies */
+"support.email.code.confirm" = "确认";
+/* Native support replies */
+"support.email.code.otherAddress" = "使用其他邮箱地址";
+/* Native support replies */
+"support.email.error.address" = "请检查邮箱地址。";
+/* Native support replies */
+"support.email.error.refused" = "我们无法向该地址发送邮件。";
+/* Native support replies */
+"support.email.error.code" = "验证失败。请检查验证码后重试。";
+/* Native support replies */
+"support.email.error.expired" = "此验证码已失效。请重新获取。";
+/* Native support replies */
+"support.email.title" = "通过邮件接收回复";
+/* Native support replies */
+"support.email.cancel" = "取消";
+/* Native support replies */
+"support.email.unsure" = "你目前可能无法通过邮件收到回复";

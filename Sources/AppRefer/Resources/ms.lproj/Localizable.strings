@@ -336,3 +336,55 @@
 "support.testimonial.withdraw" = "Hentikan penggunaan awam";
 /* VoiceOver/TalkBack label of the preview. */
 "support.testimonial.a11y.preview" = "Foto atau video yang anda pilih";
+/* Native support replies */
+"support.alerts.offer" = "Maklumkan saya apabila ada balasan";
+/* Native support replies */
+"support.alerts.title" = "Apabila kami membalas";
+/* Native support replies */
+"support.alerts.always" = "Balasan sentiasa dipaparkan di sini dalam sembang.";
+/* Native support replies */
+"support.alerts.push" = "Hantar pemberitahuan";
+/* Native support replies */
+"support.alerts.push.hint" = "Pemberitahuan hanya memaklumkan bahawa anda menerima balasan tanpa memaparkan kandungannya.";
+/* Native support replies */
+"support.alerts.push.blocked" = "Pemberitahuan dimatikan. Ketik untuk membuka Tetapan.";
+/* Native support replies */
+"support.thread.gone" = "Perbualan ini tidak tersedia di sini.";
+/* Native support replies */
+"support.thread.retry" = "Cuba lagi";
+/* Native support replies */
+"support.email.offer" = "Hantar e-mel kepada saya jika saya terlepas balasan";
+/* Native support replies */
+"support.email.on" = "Peringatan melalui e-mel diaktifkan";
+/* Native support replies */
+"support.email.turnOff" = "Matikan";
+/* Native support replies */
+"support.email.enterCode" = "Masukkan kod yang kami hantar melalui e-mel";
+/* Native support replies */
+"support.email.address.body" = "Kami akan menghantar kod 6 digit melalui e-mel untuk mengesahkan alamat itu milik anda.";
+/* Native support replies */
+"support.email.address.hint" = "Alamat e-mel anda";
+/* Native support replies */
+"support.email.address.send" = "Hantar kod";
+/* Native support replies */
+"support.email.code.body" = "Masukkan kod 6 digit yang kami hantar melalui e-mel. Kod ini sah selama 10 minit.";
+/* Native support replies */
+"support.email.code.hint" = "Kod 6 digit";
+/* Native support replies */
+"support.email.code.confirm" = "Sahkan";
+/* Native support replies */
+"support.email.code.otherAddress" = "Gunakan alamat lain";
+/* Native support replies */
+"support.email.error.address" = "Semak alamat e-mel.";
+/* Native support replies */
+"support.email.error.refused" = "Kami tidak dapat menghantar e-mel ke alamat itu.";
+/* Native support replies */
+"support.email.error.code" = "Kod itu tidak diterima. Semak kod dan cuba lagi.";
+/* Native support replies */
+"support.email.error.expired" = "Kod ini tidak lagi sah. Minta kod baharu.";
+/* Native support replies */
+"support.email.title" = "Balasan melalui e-mel";
+/* Native support replies */
+"support.email.cancel" = "Batal";
+/* Native support replies */
+"support.email.unsure" = "Anda mungkin tidak menerima balasan melalui e-mel buat masa ini";

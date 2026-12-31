@@ -340,3 +340,55 @@
 "support.testimonial.withdraw" = "Zaustavi javnu upotrebu";
 /* VoiceOver/TalkBack label of the preview. */
 "support.testimonial.a11y.preview" = "Odabrana fotografija ili video";
+/* Native support replies */
+"support.alerts.offer" = "Javite mi kad odgovorite";
+/* Native support replies */
+"support.alerts.title" = "Kad odgovorimo";
+/* Native support replies */
+"support.alerts.always" = "Odgovori se uvijek prikazuju ovdje u chatu.";
+/* Native support replies */
+"support.alerts.push" = "Pošalji obavijest";
+/* Native support replies */
+"support.alerts.push.hint" = "Obavijest samo javlja da je stigao odgovor, bez prikaza sadržaja.";
+/* Native support replies */
+"support.alerts.push.blocked" = "Obavijesti su isključene. Dodirni za otvaranje postavki.";
+/* Native support replies */
+"support.thread.gone" = "Ovaj razgovor ovdje nije dostupan.";
+/* Native support replies */
+"support.thread.retry" = "Pokušaj ponovno";
+/* Native support replies */
+"support.email.offer" = "Pošaljite mi e-poruku ako propustim odgovor";
+/* Native support replies */
+"support.email.on" = "Uključeni su podsjetnici e-poštom";
+/* Native support replies */
+"support.email.turnOff" = "Isključi";
+/* Native support replies */
+"support.email.enterCode" = "Unesi kod koji smo ti poslali e-poštom";
+/* Native support replies */
+"support.email.address.body" = "E-poštom ćemo ti poslati šesteroznamenkasti kod kako bismo provjerili je li adresa tvoja.";
+/* Native support replies */
+"support.email.address.hint" = "Tvoja adresa e-pošte";
+/* Native support replies */
+"support.email.address.send" = "Pošalji kod";
+/* Native support replies */
+"support.email.code.body" = "Unesi šesteroznamenkasti kod koji smo ti poslali e-poštom. Vrijedi 10 minuta.";
+/* Native support replies */
+"support.email.code.hint" = "Šesteroznamenkasti kod";
+/* Native support replies */
+"support.email.code.confirm" = "Potvrdi";
+/* Native support replies */
+"support.email.code.otherAddress" = "Upotrijebi drugu adresu";
+/* Native support replies */
+"support.email.error.address" = "Provjeri adresu e-pošte.";
+/* Native support replies */
+"support.email.error.refused" = "Ne možemo poslati e-poruku na tu adresu.";
+/* Native support replies */
+"support.email.error.code" = "Kod nije prihvaćen. Provjeri ga i pokušaj ponovno.";
+/* Native support replies */
+"support.email.error.expired" = "Ovaj kod više ne vrijedi. Zatraži novi.";
+/* Native support replies */
+"support.email.title" = "Odgovori e-poštom";
+/* Native support replies */
+"support.email.cancel" = "Odustani";
+/* Native support replies */
+"support.email.unsure" = "Možda trenutačno nećeš primati odgovore e-poštom";

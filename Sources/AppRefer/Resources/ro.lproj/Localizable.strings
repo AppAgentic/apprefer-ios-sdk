@@ -340,3 +340,55 @@
 "support.testimonial.withdraw" = "Oprește utilizarea publică";
 /* VoiceOver/TalkBack label of the preview. */
 "support.testimonial.a11y.preview" = "Fotografia sau videoclipul ales";
+/* Native support replies */
+"support.alerts.offer" = "Anunțați-mă când răspundeți";
+/* Native support replies */
+"support.alerts.title" = "Când răspundem";
+/* Native support replies */
+"support.alerts.always" = "Răspunsurile apar întotdeauna aici, în chat.";
+/* Native support replies */
+"support.alerts.push" = "Trimite o notificare";
+/* Native support replies */
+"support.alerts.push.hint" = "Notificarea te anunță că ai primit un răspuns, fără să arate conținutul acestuia.";
+/* Native support replies */
+"support.alerts.push.blocked" = "Notificările sunt dezactivate. Atinge pentru a deschide setările.";
+/* Native support replies */
+"support.thread.gone" = "Această conversație nu este disponibilă aici.";
+/* Native support replies */
+"support.thread.retry" = "Încearcă din nou";
+/* Native support replies */
+"support.email.offer" = "Trimiteți-mi un e-mail dacă ratez un răspuns";
+/* Native support replies */
+"support.email.on" = "Mementourile prin e-mail sunt activate";
+/* Native support replies */
+"support.email.turnOff" = "Dezactivează";
+/* Native support replies */
+"support.email.enterCode" = "Introdu codul pe care ți l-am trimis prin e-mail";
+/* Native support replies */
+"support.email.address.body" = "Îți vom trimite prin e-mail un cod din 6 cifre pentru a verifica dacă adresa îți aparține.";
+/* Native support replies */
+"support.email.address.hint" = "Adresa ta de e-mail";
+/* Native support replies */
+"support.email.address.send" = "Trimite codul";
+/* Native support replies */
+"support.email.code.body" = "Introdu codul din 6 cifre primit prin e-mail. Este valabil 10 minute.";
+/* Native support replies */
+"support.email.code.hint" = "Cod din 6 cifre";
+/* Native support replies */
+"support.email.code.confirm" = "Confirmă";
+/* Native support replies */
+"support.email.code.otherAddress" = "Folosește altă adresă";
+/* Native support replies */
+"support.email.error.address" = "Verifică adresa de e-mail.";
+/* Native support replies */
+"support.email.error.refused" = "Nu putem trimite e-mailuri la această adresă.";
+/* Native support replies */
+"support.email.error.code" = "Codul nu a funcționat. Verifică-l și încearcă din nou.";
+/* Native support replies */
+"support.email.error.expired" = "Acest cod nu mai este valabil. Solicită unul nou.";
+/* Native support replies */
+"support.email.title" = "Răspunsuri prin e-mail";
+/* Native support replies */
+"support.email.cancel" = "Anulează";
+/* Native support replies */
+"support.email.unsure" = "E posibil să nu primești momentan răspunsurile prin e-mail";
