@@ -336,3 +336,55 @@
 "support.testimonial.withdraw" = "停止公開使用";
 /* VoiceOver/TalkBack label of the preview. */
 "support.testimonial.a11y.preview" = "你選擇的照片或影片";
+/* Native support replies */
+"support.alerts.offer" = "收到回覆時通知我";
+/* Native support replies */
+"support.alerts.title" = "當我們回覆時";
+/* Native support replies */
+"support.alerts.always" = "所有回覆都會顯示在這個聊天室裡。";
+/* Native support replies */
+"support.alerts.push" = "傳送通知";
+/* Native support replies */
+"support.alerts.push.hint" = "通知只會告訴你有新回覆，不會顯示回覆內容。";
+/* Native support replies */
+"support.alerts.push.blocked" = "通知已關閉。點一下即可開啟設定。";
+/* Native support replies */
+"support.thread.gone" = "無法在這裡查看此對話。";
+/* Native support replies */
+"support.thread.retry" = "再試一次";
+/* Native support replies */
+"support.email.offer" = "如果我錯過回覆，請寄電子郵件提醒我";
+/* Native support replies */
+"support.email.on" = "已開啟電子郵件提醒";
+/* Native support replies */
+"support.email.turnOff" = "關閉";
+/* Native support replies */
+"support.email.enterCode" = "輸入我們透過電子郵件寄送的驗證碼";
+/* Native support replies */
+"support.email.address.body" = "我們會寄一組 6 位數的驗證碼到你的信箱，確認這是你的電子郵件地址。";
+/* Native support replies */
+"support.email.address.hint" = "你的電子郵件地址";
+/* Native support replies */
+"support.email.address.send" = "傳送驗證碼";
+/* Native support replies */
+"support.email.code.body" = "請輸入電子郵件中的 6 位數驗證碼。驗證碼在 10 分鐘內有效。";
+/* Native support replies */
+"support.email.code.hint" = "6 位數驗證碼";
+/* Native support replies */
+"support.email.code.confirm" = "確認";
+/* Native support replies */
+"support.email.code.otherAddress" = "使用其他電子郵件地址";
+/* Native support replies */
+"support.email.error.address" = "請檢查電子郵件地址。";
+/* Native support replies */
+"support.email.error.refused" = "我們無法寄送電子郵件到這個地址。";
+/* Native support replies */
+"support.email.error.code" = "驗證失敗。請檢查驗證碼後再試一次。";
+/* Native support replies */
+"support.email.error.expired" = "此驗證碼已失效。請重新索取。";
+/* Native support replies */
+"support.email.title" = "透過電子郵件接收回覆";
+/* Native support replies */
+"support.email.cancel" = "取消";
+/* Native support replies */
+"support.email.unsure" = "你目前可能無法透過電子郵件收到回覆";

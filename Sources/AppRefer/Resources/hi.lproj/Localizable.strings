@@ -338,3 +338,55 @@
 "support.testimonial.withdraw" = "सार्वजनिक उपयोग रोकें";
 /* VoiceOver/TalkBack label of the preview. */
 "support.testimonial.a11y.preview" = "आपकी चुनी हुई फ़ोटो या वीडियो";
+/* Native support replies */
+"support.alerts.offer" = "जवाब आने पर मुझे बताएँ";
+/* Native support replies */
+"support.alerts.title" = "जब हम जवाब दें";
+/* Native support replies */
+"support.alerts.always" = "जवाब हमेशा यहीं चैट में दिखते हैं।";
+/* Native support replies */
+"support.alerts.push" = "सूचना भेजें";
+/* Native support replies */
+"support.alerts.push.hint" = "सूचना में सिर्फ़ यह दिखता है कि जवाब आया है। जवाब में क्या लिखा है, यह नहीं दिखता।";
+/* Native support replies */
+"support.alerts.push.blocked" = "सूचनाएँ बंद हैं। सेटिंग खोलने के लिए टैप करें।";
+/* Native support replies */
+"support.thread.gone" = "यह बातचीत यहाँ उपलब्ध नहीं है।";
+/* Native support replies */
+"support.thread.retry" = "फिर से कोशिश करें";
+/* Native support replies */
+"support.email.offer" = "अगर मुझसे कोई जवाब छूट जाए तो मुझे ईमेल करें";
+/* Native support replies */
+"support.email.on" = "ईमेल रिमाइंडर चालू हैं";
+/* Native support replies */
+"support.email.turnOff" = "बंद करें";
+/* Native support replies */
+"support.email.enterCode" = "वह कोड डालें जो हमने आपको ईमेल किया है";
+/* Native support replies */
+"support.email.address.body" = "यह पक्का करने के लिए कि यह ईमेल पता आपका है, हम इस पर 6 अंकों का कोड भेजेंगे।";
+/* Native support replies */
+"support.email.address.hint" = "आपका ईमेल पता";
+/* Native support replies */
+"support.email.address.send" = "कोड भेजें";
+/* Native support replies */
+"support.email.code.body" = "ईमेल से भेजा गया 6 अंकों का कोड डालें। यह 10 मिनट तक मान्य है।";
+/* Native support replies */
+"support.email.code.hint" = "6 अंकों का कोड";
+/* Native support replies */
+"support.email.code.confirm" = "पुष्टि करें";
+/* Native support replies */
+"support.email.code.otherAddress" = "दूसरा ईमेल पता इस्तेमाल करें";
+/* Native support replies */
+"support.email.error.address" = "ईमेल पता जाँचें।";
+/* Native support replies */
+"support.email.error.refused" = "हम इस पते पर ईमेल नहीं भेज सकते।";
+/* Native support replies */
+"support.email.error.code" = "कोड स्वीकार नहीं हुआ। इसे जाँचें और फिर से कोशिश करें।";
+/* Native support replies */
+"support.email.error.expired" = "यह कोड अब मान्य नहीं है। नया कोड माँगें।";
+/* Native support replies */
+"support.email.title" = "ईमेल से जवाब";
+/* Native support replies */
+"support.email.cancel" = "रद्द करें";
+/* Native support replies */
+"support.email.unsure" = "हो सकता है कि अभी आपको ईमेल से जवाब न मिलें";

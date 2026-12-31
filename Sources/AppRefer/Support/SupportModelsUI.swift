@@ -138,11 +138,14 @@ final class SupportThreadModel: ObservableObject {
     @Published var pending: [PendingMessage] = []
     @Published var loaded = false
     @Published var error: String?
+    /// The current session doesn't own this conversation (another account's, or removed).
+    @Published var gone = false
     private var lastSeen: String?
 
     init(id: String) { self.id = id }
 
     func load() async {
+        gone = false
         do {
             let t = try await SupportAPI.shared.thread(id, after: nil)
             await SupportPersonaStore.shared.refresh()
@@ -153,6 +156,7 @@ final class SupportThreadModel: ObservableObject {
             absorbReviews(t.messages)
             absorbTestimonials(t.messages)
         } catch {
+            gone = (error as? AppReferSupportError)?.status == 404
             self.error = SupportStrings.errorText(error)
         }
         loaded = true
@@ -299,7 +303,8 @@ final class SupportThreadModel: ObservableObject {
 
     /// New messages since the last poll. Runs only while the chat is open and active.
     func poll() async {
-        guard loaded, let t = try? await SupportAPI.shared.thread(id, after: lastSeen) else { return }
+        guard loaded, !gone, let t = try? await SupportAPI.shared.thread(id, after: lastSeen) else { return }
+        if error != nil { error = nil }
         // A persona switched on, changed or off shows while the chat is open.
         await SupportPersonaStore.shared.refresh()
         merge(t.messages)
@@ -449,23 +454,19 @@ final class SupportArticleModel: ObservableObject {
 
 /// What the line under the customer's last message promises about the reply.
 enum SupportReplyNotice: Equatable {
-    /// "we'll notify you" (also when the status is unknown, as before 0.10.0).
+    /// "we'll notify you": only when a notification can really reach this device.
     case push
     case email
-    /// Neither push nor email can reach them: the reply shows in the chat.
+    /// Neither push nor email is sure to reach them, or that isn't known: the reply shows in the chat.
     case inApp
 
-    static func choose(status: AppReferSupportStatus?, hasPushToken: Bool, hasEmail: Bool) -> SupportReplyNotice {
-        guard let status else { return .push }
-        if status.pushReady && hasPushToken { return .push }
-        if status.email.configured && hasEmail { return .email }
-        return .inApp
-    }
-
-    static func current() async -> SupportReplyNotice {
-        let status = try? await SupportAPI.shared.supportStatus()
-        let email = await SupportAPI.shared.customerEmail
-        return choose(status: status, hasPushToken: SupportAPI.shared.hasPushToken, hasEmail: email != nil)
+    /// `canAlert`: this device is registered and the customer still allows notifications.
+    /// Only a fresh verified choice warrants promising an email.
+    static func choose(status: AppReferSupportStatus?, canAlert: Bool, replyEmail: AppReferSupportReplyEmail?) -> SupportReplyNotice {
+        guard let status else { return .inApp }
+        if status.pushReady && canAlert { return .push }
+        guard status.email.configured, let replyEmail else { return .inApp }
+        return replyEmail.available && replyEmail.enabled ? .email : .inApp
     }
 
     func text(_ date: Date?) -> String {

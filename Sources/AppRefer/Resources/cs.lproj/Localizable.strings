@@ -340,3 +340,55 @@
 "support.testimonial.withdraw" = "Zastavit veřejné použití";
 /* VoiceOver/TalkBack label of the preview. */
 "support.testimonial.a11y.preview" = "Vybraná fotka nebo video";
+/* Native support replies */
+"support.alerts.offer" = "Upozornit mě na odpověď";
+/* Native support replies */
+"support.alerts.title" = "Když vám odpovíme";
+/* Native support replies */
+"support.alerts.always" = "Odpovědi se vždy zobrazí tady v chatu.";
+/* Native support replies */
+"support.alerts.push" = "Poslat oznámení";
+/* Native support replies */
+"support.alerts.push.hint" = "Oznámení vás upozorní na odpověď, ale nikdy nezobrazí její obsah.";
+/* Native support replies */
+"support.alerts.push.blocked" = "Oznámení jsou vypnutá. Klepnutím otevřete nastavení.";
+/* Native support replies */
+"support.thread.gone" = "Tato konverzace tu není dostupná.";
+/* Native support replies */
+"support.thread.retry" = "Zkusit znovu";
+/* Native support replies */
+"support.email.offer" = "Poslat mi e-mail, když přehlédnu odpověď";
+/* Native support replies */
+"support.email.on" = "Připomínky e-mailem jsou zapnuté";
+/* Native support replies */
+"support.email.turnOff" = "Vypnout";
+/* Native support replies */
+"support.email.enterCode" = "Zadejte kód, který jsme vám poslali e-mailem";
+/* Native support replies */
+"support.email.address.body" = "E-mailem vám pošleme šestimístný kód, abychom ověřili, že adresa patří vám.";
+/* Native support replies */
+"support.email.address.hint" = "Vaše e-mailová adresa";
+/* Native support replies */
+"support.email.address.send" = "Poslat kód";
+/* Native support replies */
+"support.email.code.body" = "Zadejte šestimístný kód z našeho e-mailu. Platí 10 minut.";
+/* Native support replies */
+"support.email.code.hint" = "Šestimístný kód";
+/* Native support replies */
+"support.email.code.confirm" = "Potvrdit";
+/* Native support replies */
+"support.email.code.otherAddress" = "Použít jinou adresu";
+/* Native support replies */
+"support.email.error.address" = "Zkontrolujte e-mailovou adresu.";
+/* Native support replies */
+"support.email.error.refused" = "Na tuto adresu nemůžeme poslat e-mail.";
+/* Native support replies */
+"support.email.error.code" = "Kód nefungoval. Zkontrolujte ho a zkuste to znovu.";
+/* Native support replies */
+"support.email.error.expired" = "Tento kód už neplatí. Požádejte o nový.";
+/* Native support replies */
+"support.email.title" = "Odpovědi e-mailem";
+/* Native support replies */
+"support.email.cancel" = "Zrušit";
+/* Native support replies */
+"support.email.unsure" = "Odpovědi vám teď možná nebudou chodit e-mailem";

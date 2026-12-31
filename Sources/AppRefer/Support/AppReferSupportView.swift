@@ -673,7 +673,9 @@ struct SupportThreadScreen: View {
     @State private var images: [UIImage] = []
     @State private var picking = false
     @State private var viewing: SupportViewedImage?
-    @State private var notice: SupportReplyNotice = .push
+    /// How the reply will reach them: notification, email or only here (also while unknown).
+    @ObservedObject private var options = SupportReplyOptions.shared
+    @State private var choosing = false
     /// The photo/video request whose capture screen is open.
     @State private var capturing: SupportCaptureTarget?
     @State private var lastCapture: String?
@@ -710,10 +712,19 @@ struct SupportThreadScreen: View {
                             SupportPendingBubble(pending: p, palette: palette) { SupportAccountState.shared.run { await model.retry(p, generation: $0) } }.padding(.top, 6)
                         }
                         if model.loaded, model.pending.isEmpty, let last = model.messages.last, last.isFromCustomer {
-                            Text(notice.text(last.date))
-                                .font(.system(size: 11.5, weight: .medium)).foregroundStyle(SupportColors.muted)
-                                .frame(maxWidth: .infinity, alignment: .trailing).padding(.top, 5).padding(.trailing, 4)
+                            VStack(alignment: .trailing, spacing: 0) {
+                                Text(options.notice.text(last.date))
+                                    .font(.system(size: 11.5, weight: .medium)).foregroundStyle(SupportColors.muted)
+                                if options.offersAnything, !options.anythingOn {
+                                    Button(SupportStrings.text("support.alerts.offer")) { choosing = true }
+                                        .font(.system(size: 14, weight: .semibold)).foregroundStyle(palette.accent)
+                                        .frame(minHeight: 44)
+                                }
+                            }
+                            .multilineTextAlignment(.trailing)
+                            .frame(maxWidth: .infinity, alignment: .trailing).padding(.top, 5).padding(.trailing, 4)
                         }
+                        if model.loaded, model.messages.isEmpty, model.pending.isEmpty, let error = model.error { unavailable(error) }
                         Color.clear.frame(height: 1).id("bottom")
                     }
                     .padding(.horizontal, 14).padding(.top, 86).padding(.bottom, 12)
@@ -728,13 +739,16 @@ struct SupportThreadScreen: View {
         .safeAreaInset(edge: .bottom) {
             VStack(spacing: 10) {
                 if showsQuickReplies { quickReplies }
-                SupportComposerBar(
-                    text: $text, images: $images, focus: $focused,
-                    placeholder: SupportStrings.text("support.composer.placeholder.thread"), leadingSymbol: "plus", palette: palette,
-                    pick: { picking = true }, send: sendTyped
-                )
+                if !model.gone {
+                    SupportComposerBar(
+                        text: $text, images: $images, focus: $focused,
+                        placeholder: SupportStrings.text("support.composer.placeholder.thread"), leadingSymbol: "plus", palette: palette,
+                        pick: { picking = true }, send: sendTyped
+                    )
+                }
             }
         }
+        .sheet(isPresented: $choosing) { SupportReplyOptionsSheet(palette: palette) { choosing = false } }
         .sheet(isPresented: $picking) { SupportPhotoPicker(limit: max(1, 4 - images.count)) { images.append(contentsOf: $0.prefix(max(0, 4 - images.count))) } }
         .sheet(item: $capturing, onDismiss: {
             // Also after a swipe down: the request may have been shared before the sheet closed.
@@ -743,9 +757,16 @@ struct SupportThreadScreen: View {
             AppReferTestimonialView(requestId: target.id) { _ in capturing = nil }
         }
         .supportImageViewer($viewing)
-        .task { await model.load() }
-        // How the reply will reach them: notification, email or only here.
-        .task { notice = await SupportReplyNotice.current() }
+        .task {
+            await model.load()
+            guard !model.gone else { return }
+            await options.refresh()
+        }
+        .onChange(of: model.messages.last?.id) { _ in
+            if model.messages.last?.isFromCustomer == true { Task { await options.refresh() } }
+        }
+        .onAppear { support.visibleConversationId = model.id }
+        .onDisappear { if support.visibleConversationId == model.id { support.visibleConversationId = nil } }
         .task {
             // Replies arrive by polling only while this screen is open and the app is
             // active (and by push otherwise). The app's state, not scenePhase: this view
@@ -764,7 +785,7 @@ struct SupportThreadScreen: View {
             for await _ in AppReferBilling.customerInfoStream { await model.refreshOffers() }
         }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
-            Task { await model.refreshOffers(); await model.refreshReviews() }
+            Task { await options.refresh(); await model.refreshOffers(); await model.refreshReviews() }
         }
     }
 
@@ -795,11 +816,31 @@ struct SupportThreadScreen: View {
                 }
             }
             Spacer(minLength: 0)
+            if options.offersAnything, !model.gone {
+                Button { choosing = true } label: {
+                    Image(systemName: options.anythingOn ? "bell.fill" : "bell").font(.system(size: 16, weight: .semibold)).foregroundStyle(.primary)
+                        .frame(width: 44, height: 44).background(Color.primary.opacity(0.05), in: Circle())
+                }
+                .accessibilityLabel(SupportStrings.text("support.alerts.title"))
+            }
         }
         .padding(.horizontal, 10).frame(height: 64)
         .supportGlass(cornerRadius: 32, tint: SupportColors.card.opacity(0.55))
         .shadow(color: SupportColors.shadow.opacity(0.14), radius: 16, y: 8)
         .padding(.horizontal, 12).padding(.top, 10)
+    }
+
+    /// Nothing to show: not this customer's conversation, or it couldn't be loaded.
+    private func unavailable(_ error: String) -> some View {
+        VStack(spacing: 10) {
+            Text(model.gone ? SupportStrings.text("support.thread.gone") : error)
+                .font(.body).foregroundStyle(SupportColors.muted).multilineTextAlignment(.center)
+            if !model.gone {
+                Button(SupportStrings.text("support.thread.retry")) { Task { await model.load(); await options.refresh() } }
+                    .font(.body.weight(.semibold)).foregroundStyle(palette.accent).frame(minHeight: 44)
+            }
+        }
+        .frame(maxWidth: .infinity).padding(.top, 40).padding(.horizontal, 24)
     }
 
     @ViewBuilder

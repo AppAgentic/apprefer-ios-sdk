@@ -342,3 +342,55 @@
 "support.testimonial.withdraw" = "Остановить публичное использование";
 /* VoiceOver/TalkBack label of the preview. */
 "support.testimonial.a11y.preview" = "Выбранное фото или видео";
+/* Native support replies */
+"support.alerts.offer" = "Сообщите мне, когда ответите";
+/* Native support replies */
+"support.alerts.title" = "Когда мы ответим";
+/* Native support replies */
+"support.alerts.always" = "Ответы всегда появляются здесь, в чате.";
+/* Native support replies */
+"support.alerts.push" = "Отправить уведомление";
+/* Native support replies */
+"support.alerts.push.hint" = "Уведомление сообщит о новом ответе, но не покажет его текст.";
+/* Native support replies */
+"support.alerts.push.blocked" = "Уведомления отключены. Нажмите, чтобы открыть настройки.";
+/* Native support replies */
+"support.thread.gone" = "Этот чат здесь недоступен.";
+/* Native support replies */
+"support.thread.retry" = "Повторить попытку";
+/* Native support replies */
+"support.email.offer" = "Напишите мне на почту, если я пропущу ответ";
+/* Native support replies */
+"support.email.on" = "Напоминания по электронной почте включены";
+/* Native support replies */
+"support.email.turnOff" = "Отключить";
+/* Native support replies */
+"support.email.enterCode" = "Введите код из нашего письма";
+/* Native support replies */
+"support.email.address.body" = "Мы отправим на почту шестизначный код, чтобы убедиться, что адрес принадлежит вам.";
+/* Native support replies */
+"support.email.address.hint" = "Ваш адрес электронной почты";
+/* Native support replies */
+"support.email.address.send" = "Отправить код";
+/* Native support replies */
+"support.email.code.body" = "Введите шестизначный код из нашего письма. Он действует 10 минут.";
+/* Native support replies */
+"support.email.code.hint" = "Шестизначный код";
+/* Native support replies */
+"support.email.code.confirm" = "Подтвердить";
+/* Native support replies */
+"support.email.code.otherAddress" = "Использовать другой адрес";
+/* Native support replies */
+"support.email.error.address" = "Проверьте адрес электронной почты.";
+/* Native support replies */
+"support.email.error.refused" = "Мы не можем отправить письмо на этот адрес.";
+/* Native support replies */
+"support.email.error.code" = "Код не подошёл. Проверьте его и попробуйте ещё раз.";
+/* Native support replies */
+"support.email.error.expired" = "Этот код больше не действует. Запросите новый.";
+/* Native support replies */
+"support.email.title" = "Ответы по электронной почте";
+/* Native support replies */
+"support.email.cancel" = "Отмена";
+/* Native support replies */
+"support.email.unsure" = "Сейчас ответы могут не доходить до вас по электронной почте";

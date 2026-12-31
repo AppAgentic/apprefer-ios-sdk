@@ -338,3 +338,55 @@
 "support.testimonial.withdraw" = "Openbaar gebruik stoppen";
 /* VoiceOver/TalkBack label of the preview. */
 "support.testimonial.a11y.preview" = "Je gekozen foto of video";
+/* Native support replies */
+"support.alerts.offer" = "Laat het me weten als jullie antwoorden";
+/* Native support replies */
+"support.alerts.title" = "Als we antwoorden";
+/* Native support replies */
+"support.alerts.always" = "Antwoorden verschijnen altijd hier in de chat.";
+/* Native support replies */
+"support.alerts.push" = "Stuur een melding";
+/* Native support replies */
+"support.alerts.push.hint" = "De melding laat alleen zien dat je een antwoord hebt, nooit wat erin staat.";
+/* Native support replies */
+"support.alerts.push.blocked" = "Meldingen staan uit. Tik om de instellingen te openen.";
+/* Native support replies */
+"support.thread.gone" = "Dit gesprek is hier niet beschikbaar.";
+/* Native support replies */
+"support.thread.retry" = "Probeer opnieuw";
+/* Native support replies */
+"support.email.offer" = "Mail me als ik een antwoord mis";
+/* Native support replies */
+"support.email.on" = "Herinneringen per e-mail staan aan";
+/* Native support replies */
+"support.email.turnOff" = "Zet uit";
+/* Native support replies */
+"support.email.enterCode" = "Voer de code uit onze e-mail in";
+/* Native support replies */
+"support.email.address.body" = "We mailen je een code van 6 cijfers om te controleren of het adres van jou is.";
+/* Native support replies */
+"support.email.address.hint" = "Je e-mailadres";
+/* Native support replies */
+"support.email.address.send" = "Stuur code";
+/* Native support replies */
+"support.email.code.body" = "Voer de code van 6 cijfers uit onze e-mail in. De code is 10 minuten geldig.";
+/* Native support replies */
+"support.email.code.hint" = "Code van 6 cijfers";
+/* Native support replies */
+"support.email.code.confirm" = "Bevestig";
+/* Native support replies */
+"support.email.code.otherAddress" = "Gebruik een ander adres";
+/* Native support replies */
+"support.email.error.address" = "Controleer het e-mailadres.";
+/* Native support replies */
+"support.email.error.refused" = "We kunnen geen e-mail naar dit adres sturen.";
+/* Native support replies */
+"support.email.error.code" = "De code werkte niet. Controleer de code en probeer het opnieuw.";
+/* Native support replies */
+"support.email.error.expired" = "Deze code is niet meer geldig. Vraag een nieuwe aan.";
+/* Native support replies */
+"support.email.title" = "Antwoorden per e-mail";
+/* Native support replies */
+"support.email.cancel" = "Annuleer";
+/* Native support replies */
+"support.email.unsure" = "Misschien ontvang je op dit moment geen antwoorden per e-mail";

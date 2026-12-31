@@ -336,3 +336,55 @@
 "support.testimonial.withdraw" = "Hentikan penggunaan publik";
 /* VoiceOver/TalkBack label of the preview. */
 "support.testimonial.a11y.preview" = "Foto atau video yang kamu pilih";
+/* Native support replies */
+"support.alerts.offer" = "Beri tahu saya saat ada balasan";
+/* Native support replies */
+"support.alerts.title" = "Saat kami membalas";
+/* Native support replies */
+"support.alerts.always" = "Balasan selalu muncul di obrolan ini.";
+/* Native support replies */
+"support.alerts.push" = "Kirim notifikasi";
+/* Native support replies */
+"support.alerts.push.hint" = "Notifikasi hanya memberi tahu bahwa ada balasan, tanpa menampilkan isinya.";
+/* Native support replies */
+"support.alerts.push.blocked" = "Notifikasi dinonaktifkan. Ketuk untuk membuka Pengaturan.";
+/* Native support replies */
+"support.thread.gone" = "Percakapan ini tidak tersedia di sini.";
+/* Native support replies */
+"support.thread.retry" = "Coba lagi";
+/* Native support replies */
+"support.email.offer" = "Kirim email jika saya melewatkan balasan";
+/* Native support replies */
+"support.email.on" = "Pengingat lewat email aktif";
+/* Native support replies */
+"support.email.turnOff" = "Nonaktifkan";
+/* Native support replies */
+"support.email.enterCode" = "Masukkan kode yang kami kirim lewat email";
+/* Native support replies */
+"support.email.address.body" = "Kami akan mengirim kode 6 digit lewat email untuk memastikan alamat itu milikmu.";
+/* Native support replies */
+"support.email.address.hint" = "Alamat emailmu";
+/* Native support replies */
+"support.email.address.send" = "Kirim kode";
+/* Native support replies */
+"support.email.code.body" = "Masukkan kode 6 digit yang kami kirim lewat email. Kode berlaku selama 10 menit.";
+/* Native support replies */
+"support.email.code.hint" = "Kode 6 digit";
+/* Native support replies */
+"support.email.code.confirm" = "Konfirmasi";
+/* Native support replies */
+"support.email.code.otherAddress" = "Gunakan alamat lain";
+/* Native support replies */
+"support.email.error.address" = "Periksa alamat email.";
+/* Native support replies */
+"support.email.error.refused" = "Kami tidak bisa mengirim email ke alamat itu.";
+/* Native support replies */
+"support.email.error.code" = "Kode tidak diterima. Periksa kodenya dan coba lagi.";
+/* Native support replies */
+"support.email.error.expired" = "Kode ini sudah tidak berlaku. Minta kode baru.";
+/* Native support replies */
+"support.email.title" = "Balasan lewat email";
+/* Native support replies */
+"support.email.cancel" = "Batal";
+/* Native support replies */
+"support.email.unsure" = "Saat ini kamu mungkin tidak menerima balasan lewat email";

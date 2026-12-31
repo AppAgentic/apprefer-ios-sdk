@@ -24,6 +24,10 @@ actor SupportAPI {
     /// (0.9.2 kept it in UserDefaults; that copy is moved on first read).
     static let clearedSessionKey = "apprefer_support_session_cleared"
     private static let pushKey = "apprefer_support_push_token"
+    /// A token sent for registration whose answer may have been lost.
+    private static let pushTriedKey = "apprefer_support_push_tried"
+    /// Tokens the customer turned off and the server hasn't confirmed yet (retried).
+    private static let pushRemoveKey = "apprefer_support_push_remove"
     private let session: URLSession
     private let baseURL: String
     private var token: String?
@@ -50,7 +54,7 @@ actor SupportAPI {
     func configure(apiKey: String) {
         supportApiKey = apiKey
         UserDefaults.standard.set(apiKey, forKey: "apprefer_support_last_key")
-        Task { await revokePending(using: apiKey) }
+        Task { await revokePending(using: apiKey); await retryPushRemoval() }
     }
 
     func resumeRevocations(apiKey: String) {
@@ -86,6 +90,7 @@ actor SupportAPI {
     /// it and waits for both, so a revocation queued meanwhile (clearIdentity, a retired
     /// cleared session) is processed in this app session, not at the next foreground.
     func revokePending(using key: String) async {
+        try? finishRetirement()
         revokeKey = key
         if let running = revocationRun {
             revokeAgain = true
@@ -133,7 +138,8 @@ actor SupportAPI {
             // the app registers it again).
             if revoked, item.move == true, let push = item.push,
                UserDefaults.standard.string(forKey: Self.pushKey) == push {
-                try? await registerPushToken(push, sandbox: item.sandbox ?? Self.pushSandbox)
+                let sandbox = item.sandbox ?? Self.pushSandbox
+                try? await afterPushWork(pushWish, generation) { try await self.registerPushToken(push, sandbox: sandbox) }
             }
         }
     }
@@ -200,7 +206,26 @@ actor SupportAPI {
 
     /// Drops the stored session (token, cleared marker, profile fingerprint) and queues its
     /// durable revocation, without touching the account generation or the profile.
+    private static let pendingRetirement = "apprefer_support_retire_after_unlock"
+
+    /// A reset can run before the Keychain becomes readable. Keep only a
+    /// retirement marker in preferences, never a credential or address.
+    private func finishRetirement() throws {
+        guard UserDefaults.standard.bool(forKey: Self.pendingRetirement) else { return }
+        retireToken(keepPushToken: false)
+        if UserDefaults.standard.bool(forKey: Self.pendingRetirement) { throw Self.storeUnavailable() }
+    }
+
     private func retireToken(keepPushToken: Bool) {
+        UserDefaults.standard.set(true, forKey: Self.pendingRetirement)
+        defer {
+            switch tokenKeychain.load(key: Self.tokenKey) {
+            case .notFound: UserDefaults.standard.removeObject(forKey: Self.pendingRetirement)
+            case .failed(let status) where status == errSecMissingEntitlement:
+                UserDefaults.standard.removeObject(forKey: Self.pendingRetirement)
+            default: break
+            }
+        }
         // The session in memory and, if it differs, the one stored in the Keychain: both
         // belong to the account being retired. A Keychain that can't be read is left alone.
         var retired: [String] = []
@@ -209,6 +234,9 @@ actor SupportAPI {
         let key = supportApiKey ?? AppRefer.currentApiKey() ?? UserDefaults.standard.string(forKey: "apprefer_support_last_key")
         let pushToken = UserDefaults.standard.string(forKey: Self.pushKey)
         if !keepPushToken { UserDefaults.standard.removeObject(forKey: Self.pushKey) }
+        // Revoking the session removes every token it held.
+        UserDefaults.standard.removeObject(forKey: Self.pushTriedKey)
+        UserDefaults.standard.removeObject(forKey: Self.pushRemoveKey)
         dropToken(retired: retired)
         guard !retired.isEmpty else { return }
         var pending = savedRevocations()
@@ -226,6 +254,9 @@ actor SupportAPI {
         token = nil
         memoryClearedMarker = false
         UserDefaults.standard.removeObject(forKey: Self.profileKey)
+        // Unread counts and session-specific readiness end with the session.
+        unread.clear()
+        statusCache = [:]
         switch tokenKeychain.load(key: Self.tokenKey) {
         case .found(let stored):
             guard retired.contains(stored) else { return }
@@ -303,7 +334,7 @@ actor SupportAPI {
 
     func retryRevocations() {
         guard let key = supportApiKey ?? AppRefer.currentApiKey() ?? UserDefaults.standard.string(forKey: "apprefer_support_last_key") else { return }
-        Task { await revokePending(using: key) }
+        Task { await revokePending(using: key); await retryPushRemoval() }
     }
 
     /// The install device id to link, or nil (Support-only, after reset, collection off).
@@ -313,17 +344,21 @@ actor SupportAPI {
 
     /// Where the session token and its cleared marker are kept (the Keychain).
     private let tokenKeychain: DeviceIdKeychain
+    /// Unread replies as last confirmed (SupportReplies.swift).
+    nonisolated let unread: SupportUnreadStore
 
     init(baseURL: String = AppReferConfig.backendURL, session: URLSession = URLSession(configuration: .default),
          deviceId: @escaping @Sendable () -> String? = { AppRefer.supportDeviceId() },
          userStorage: AppReferStorage = AppReferStorage(),
          tokenKeychain: DeviceIdKeychain = LiveDeviceIdKeychain(),
+         unread: SupportUnreadStore = .shared,
          now: @escaping @Sendable () -> Date = { Date() }) {
         self.baseURL = baseURL
         self.session = session
         self.deviceId = deviceId
         self.userStorage = userStorage
         self.tokenKeychain = tokenKeychain
+        self.unread = unread
         self.now = now
     }
 
@@ -341,8 +376,9 @@ actor SupportAPI {
     /// The SDK key in use (Support-only configure first), or nil before configure.
     var currentApiKey: String? { supportApiKey ?? AppRefer.currentApiKey() }
 
-    /// A GET with the SDK key alone. `query` values are percent-encoded here ("+" included).
-    func publicGet(_ path: String, query: [(String, String)] = [], language: String? = nil) async throws -> (Data, HTTPURLResponse) {
+    /// A GET with the SDK key, plus `session` for an answer that depends on it. `query` values
+    /// are percent-encoded here ("+" included).
+    func publicGet(_ path: String, query: [(String, String)] = [], language: String? = nil, session bearer: String? = nil) async throws -> (Data, HTTPURLResponse) {
         guard let apiKey = currentApiKey else {
             throw AppReferSupportError(status: 0, message: "AppRefer isn't configured", reason: .unavailable)
         }
@@ -354,6 +390,7 @@ actor SupportAPI {
         }
         var req = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 15)
         req.setValue(apiKey, forHTTPHeaderField: "X-AppRefer-Key")
+        if let bearer { req.setValue(bearer, forHTTPHeaderField: "X-AppRefer-Support-Session") }
         if let language { req.setValue(language, forHTTPHeaderField: "Accept-Language") }
         let (data, response) = try await session.data(for: req)
         let http = response as? HTTPURLResponse
@@ -370,6 +407,12 @@ actor SupportAPI {
 
     /// Whether this install has registered for reply notifications.
     nonisolated var hasPushToken: Bool { UserDefaults.standard.string(forKey: Self.pushKey) != nil }
+
+    /// Registered on the current session, not waiting for an earlier one to be revoked.
+    var pushConfirmed: Bool {
+        guard let push = UserDefaults.standard.string(forKey: Self.pushKey) else { return false }
+        return !savedRevocations().contains { $0.push == push }
+    }
 
     func setIdentity(name: String?, email: String?, generation expected: Int? = nil) {
         guard expected == nil || expected == generation else { return }
@@ -404,6 +447,7 @@ actor SupportAPI {
     /// id, name, email) is re-sent only when it changes, and recorded as synced
     /// only once the server has it.
     private func sessionToken() async throws -> String {
+        try finishRetirement()
         // Whether the identity is cleared must be known before any session is used or minted:
         // a session started on a guess would later be retired (or handed over) wrongly.
         guard userStorage.supportIdentityClearedState != .unknown else { throw Self.storeUnavailable() }
@@ -453,7 +497,28 @@ actor SupportAPI {
 
     private var mintingCleared = false
 
+    /// The session already on this device, without starting one: nil when there is none.
+    /// Throws (retryable) while the Keychain is locked.
+    func storedSession() throws -> String? {
+        try finishRetirement()
+        guard userStorage.supportIdentityClearedState != .unknown else { throw Self.storeUnavailable() }
+        if try retireClearedSessionIfNeeded() { return nil }
+        if let token { return token }
+        switch tokenKeychain.load(key: Self.tokenKey) {
+        case .found(let stored): return savedRevocations().contains { $0.token == stored } ? nil : stored
+        case .notFound: return nil
+        case .failed(let status) where status == errSecMissingEntitlement: return nil
+        case .unavailable, .failed: throw Self.storeUnavailable()
+        }
+    }
+
     private func adopt(_ session: String, cleared: Bool) {
+        if token != session {
+            unread.clear()
+            statusCache = [:]
+            // The server replaced the session: this device isn't registered on the new one yet.
+            if token != nil { registerAgain() }
+        }
         let saved = tokenKeychain.save(key: Self.tokenKey, value: session)
         token = session
         memoryClearedMarker = cleared
@@ -519,6 +584,7 @@ actor SupportAPI {
         } catch let error as AppReferSupportError where error.status == 401 && error.message.contains("support session") {
             guard epoch == generation else { throw CancellationError() }
             dropToken(retired: bearer.map { [$0] } ?? [])
+            registerAgain()
             return try await raw(method, path, body: body, session: try await sessionToken(), expectedGeneration: epoch)
         }
     }
@@ -536,7 +602,11 @@ actor SupportAPI {
     // MARK: - Endpoints
 
     func conversations() async throws -> [AppReferSupportConversation] {
+        let epoch = generation
+        let ticket = unread.begin()
         let list = try JSONDecoder().decode(SupportConversationList.self, from: try await call("GET", "/api/support/v1/conversations"))
+        guard epoch == generation else { throw CancellationError() }
+        unread.recordList(Dictionary(list.conversations.map { ($0.id, $0.unread) }, uniquingKeysWith: { $1 }), ticket: ticket)
         persona = list.persona
         return list.conversations
     }
@@ -556,7 +626,11 @@ actor SupportAPI {
         // The platform picks which store's products an offer card lists.
         var path = "/api/support/v1/conversations/\(id.urlPathEscaped)?platform=ios"
         if let after, let q = after.addingPercentEncoding(withAllowedCharacters: .urlQueryValueAllowed) { path += "&after=\(q)" }
+        let epoch = generation
         let thread = try JSONDecoder().decode(SupportThread.self, from: try await call("GET", path))
+        guard epoch == generation else { throw CancellationError() }
+        // Reading a conversation marks it read; a reply that lands later is in the next list.
+        unread.recordRead(id, unread: thread.conversation.unread)
         persona = thread.persona
         return thread
     }
@@ -597,8 +671,96 @@ actor SupportAPI {
             retryRevocations()
             return
         }
-        _ = try await call("POST", "/api/support/v1/push-token", body: ["platform": "ios", "token": hex, "environment": sandbox ? "sandbox" : "production"], expectedGeneration: epoch)
-        UserDefaults.standard.set(hex, forKey: Self.pushKey)
+        let defaults = UserDefaults.standard
+        defaults.set(hex, forKey: Self.pushTriedKey)
+        do {
+            _ = try await call("POST", "/api/support/v1/push-token", body: ["platform": "ios", "token": hex, "environment": sandbox ? "sandbox" : "production"], expectedGeneration: epoch)
+        } catch let error as AppReferSupportError where error.status == 403 && epoch == generation {
+            // Not offered to this customer: never promise a notification.
+            defaults.removeObject(forKey: Self.pushKey)
+            defaults.removeObject(forKey: Self.pushTriedKey)
+            throw error
+        }
+        guard epoch == generation else { throw CancellationError() }
+        // Turned off while this was on its way: disablePush() removes it next.
+        guard !turnedOff.contains(hex) else { return }
+        defaults.set(hex, forKey: Self.pushKey)
+        defaults.removeObject(forKey: Self.pushTriedKey)
+    }
+
+    // MARK: Turning reply notifications on and off
+
+    /// Each on/off wish waits for the one before it and is skipped once a newer one came in,
+    /// so the server ends up with the last thing the customer chose.
+    private var pushWish = 0
+    private var pushWork: Task<Void, Error>?
+
+    private var turnedOff: [String] {
+        get { UserDefaults.standard.stringArray(forKey: Self.pushRemoveKey) ?? [] }
+        set {
+            if newValue.isEmpty { UserDefaults.standard.removeObject(forKey: Self.pushRemoveKey) }
+            else { UserDefaults.standard.set(newValue, forKey: Self.pushRemoveKey) }
+        }
+    }
+
+    func enablePush(_ hex: String, sandbox: Bool, generation expected: Int) async throws {
+        guard expected == generation else { throw CancellationError() }
+        pushWish += 1
+        turnedOff.removeAll { $0 == hex }
+        try await afterPushWork(pushWish, expected) { try await self.registerPushToken(hex, sandbox: sandbox, generation: expected) }
+    }
+
+    /// Off at once on this device; the server's copy is removed now or on a later launch.
+    func disablePush() async {
+        pushWish += 1
+        let defaults = UserDefaults.standard
+        for hex in [defaults.string(forKey: Self.pushKey), defaults.string(forKey: Self.pushTriedKey)].compactMap({ $0 }) where !turnedOff.contains(hex) {
+            turnedOff.append(hex)
+        }
+        defaults.removeObject(forKey: Self.pushKey)
+        await retryPushRemoval()
+    }
+
+    func retryPushRemoval() async {
+        guard !turnedOff.isEmpty else { return }
+        let epoch = generation
+        try? await afterPushWork(pushWish, epoch) { await self.removeTurnedOff(epoch) }
+    }
+
+    private func afterPushWork(_ wish: Int, _ epoch: Int, _ work: @escaping @Sendable () async throws -> Void) async throws {
+        let before = pushWork
+        let task = Task { () async throws -> Void in
+            _ = await before?.result
+            guard wish == self.pushWish, epoch == self.generation else { throw CancellationError() }
+            try await work()
+        }
+        pushWork = task
+        try await task.value
+    }
+
+    private func removeTurnedOff(_ epoch: Int) async {
+        for hex in turnedOff {
+            do {
+                // Without a session nothing is registered; a locked Keychain is retried later.
+                if try storedSession() != nil {
+                    _ = try await call("DELETE", "/api/support/v1/push-token", body: ["token": hex], expectedGeneration: epoch)
+                }
+            } catch { return }
+            guard epoch == generation else { return }
+            turnedOff.removeAll { $0 == hex }
+            if UserDefaults.standard.string(forKey: Self.pushTriedKey) == hex { UserDefaults.standard.removeObject(forKey: Self.pushTriedKey) }
+        }
+    }
+
+    /// The session was replaced under a registered device: register it on the new one, and
+    /// promise nothing until that succeeds.
+    private func registerAgain() {
+        guard let hex = UserDefaults.standard.string(forKey: Self.pushKey) else { return }
+        UserDefaults.standard.removeObject(forKey: Self.pushKey)
+        let epoch = generation, wish = pushWish
+        Task {
+            try? await self.afterPushWork(wish, epoch) { try await self.registerPushToken(hex, sandbox: Self.pushSandbox, generation: epoch) }
+        }
     }
 
     func removePushToken(_ hex: String) async throws {

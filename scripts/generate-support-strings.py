@@ -12,6 +12,15 @@ source = sys.argv[1] if len(sys.argv) > 1 else os.path.join(root, "Localization"
 table = json.load(open(source, encoding="utf-8"))
 keys = table["keys"]
 languages = {"en": {k: v["en"] for k, v in keys.items()}, **table["translations"]}
+# Native reply preferences and notification routing are available on iOS and Android.
+with open(os.path.join(root, "Localization", "reply-strings.json"), encoding="utf-8") as source_file:
+    replies = json.load(source_file)
+assert set(replies) == set(languages) and not set(keys).intersection(replies["en"])
+for key, value in replies["en"].items():
+    keys[key] = {"en": value, "comment": "Native support replies"}
+for lang, strings in languages.items():
+    assert set(replies[lang]) == set(replies["en"])
+    strings.update(replies[lang])
 out_dir = os.path.join(root, "Sources", "AppRefer", "Resources")
 
 def esc(s):

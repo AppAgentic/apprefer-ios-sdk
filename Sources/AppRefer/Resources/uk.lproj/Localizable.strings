@@ -342,3 +342,55 @@
 "support.testimonial.withdraw" = "Зупинити публічне використання";
 /* VoiceOver/TalkBack label of the preview. */
 "support.testimonial.a11y.preview" = "Вибране фото чи відео";
+/* Native support replies */
+"support.alerts.offer" = "Повідомте мене, коли відповісте";
+/* Native support replies */
+"support.alerts.title" = "Коли ми відповімо";
+/* Native support replies */
+"support.alerts.always" = "Відповіді завжди з’являються тут, у чаті.";
+/* Native support replies */
+"support.alerts.push" = "Надіслати сповіщення";
+/* Native support replies */
+"support.alerts.push.hint" = "У сповіщенні буде видно лише те, що надійшла відповідь, без її тексту.";
+/* Native support replies */
+"support.alerts.push.blocked" = "Сповіщення вимкнено. Торкніться, щоб відкрити налаштування.";
+/* Native support replies */
+"support.thread.gone" = "Цей чат тут недоступний.";
+/* Native support replies */
+"support.thread.retry" = "Спробувати ще раз";
+/* Native support replies */
+"support.email.offer" = "Напишіть мені на пошту, якщо я пропущу відповідь";
+/* Native support replies */
+"support.email.on" = "Нагадування електронною поштою ввімкнено";
+/* Native support replies */
+"support.email.turnOff" = "Вимкнути";
+/* Native support replies */
+"support.email.enterCode" = "Введіть код із нашого листа";
+/* Native support replies */
+"support.email.address.body" = "Ми надішлемо електронною поштою шестизначний код, щоб перевірити, чи адреса належить вам.";
+/* Native support replies */
+"support.email.address.hint" = "Ваша електронна адреса";
+/* Native support replies */
+"support.email.address.send" = "Надіслати код";
+/* Native support replies */
+"support.email.code.body" = "Введіть шестизначний код із нашого листа. Він діє 10 хвилин.";
+/* Native support replies */
+"support.email.code.hint" = "Шестизначний код";
+/* Native support replies */
+"support.email.code.confirm" = "Підтвердити";
+/* Native support replies */
+"support.email.code.otherAddress" = "Використати іншу адресу";
+/* Native support replies */
+"support.email.error.address" = "Перевірте електронну адресу.";
+/* Native support replies */
+"support.email.error.refused" = "Ми не можемо надіслати лист на цю адресу.";
+/* Native support replies */
+"support.email.error.code" = "Код не підійшов. Перевірте його й спробуйте ще раз.";
+/* Native support replies */
+"support.email.error.expired" = "Цей код більше не діє. Запросіть новий.";
+/* Native support replies */
+"support.email.title" = "Відповіді електронною поштою";
+/* Native support replies */
+"support.email.cancel" = "Скасувати";
+/* Native support replies */
+"support.email.unsure" = "Зараз відповіді можуть не надходити на вашу електронну пошту";

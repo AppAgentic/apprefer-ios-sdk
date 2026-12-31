@@ -340,3 +340,55 @@
 "support.testimonial.withdraw" = "Atura l’ús públic";
 /* VoiceOver/TalkBack label of the preview. */
 "support.testimonial.a11y.preview" = "La foto o el vídeo que has triat";
+/* Native support replies */
+"support.alerts.offer" = "Aviseu-me quan em respongueu";
+/* Native support replies */
+"support.alerts.title" = "Quan et responguem";
+/* Native support replies */
+"support.alerts.always" = "Les respostes sempre apareixen aquí, al xat.";
+/* Native support replies */
+"support.alerts.push" = "Envia una notificació";
+/* Native support replies */
+"support.alerts.push.hint" = "Només indica que tens una resposta, sense mostrar-ne el contingut.";
+/* Native support replies */
+"support.alerts.push.blocked" = "Les notificacions estan desactivades. Toca per obrir la configuració.";
+/* Native support replies */
+"support.thread.gone" = "Aquesta conversa no està disponible aquí.";
+/* Native support replies */
+"support.thread.retry" = "Torna-ho a provar";
+/* Native support replies */
+"support.email.offer" = "Envieu-me un correu si se m’escapa una resposta";
+/* Native support replies */
+"support.email.on" = "Els recordatoris per correu estan activats";
+/* Native support replies */
+"support.email.turnOff" = "Desactiva";
+/* Native support replies */
+"support.email.enterCode" = "Introdueix el codi que t’hem enviat per correu";
+/* Native support replies */
+"support.email.address.body" = "T’enviarem un codi de 6 dígits per correu electrònic per comprovar que l’adreça és teva.";
+/* Native support replies */
+"support.email.address.hint" = "La teva adreça electrònica";
+/* Native support replies */
+"support.email.address.send" = "Envia el codi";
+/* Native support replies */
+"support.email.code.body" = "Introdueix el codi de 6 dígits que t’hem enviat per correu. És vàlid durant 10 minuts.";
+/* Native support replies */
+"support.email.code.hint" = "Codi de 6 dígits";
+/* Native support replies */
+"support.email.code.confirm" = "Confirma";
+/* Native support replies */
+"support.email.code.otherAddress" = "Fes servir una altra adreça";
+/* Native support replies */
+"support.email.error.address" = "Comprova l’adreça electrònica.";
+/* Native support replies */
+"support.email.error.refused" = "No podem enviar correus a aquesta adreça.";
+/* Native support replies */
+"support.email.error.code" = "El codi no ha funcionat. Comprova’l i torna-ho a provar.";
+/* Native support replies */
+"support.email.error.expired" = "Aquest codi ja no és vàlid. Demana’n un de nou.";
+/* Native support replies */
+"support.email.title" = "Respostes per correu electrònic";
+/* Native support replies */
+"support.email.cancel" = "Cancel·la";
+/* Native support replies */
+"support.email.unsure" = "Pot ser que ara no rebis les respostes per correu";

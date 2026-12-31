@@ -415,12 +415,22 @@ final class SupportHelpUITests: XCTestCase {
             AppReferSupportStatus(push: .init(ios: .init(configured: push, verified: push ? true : nil), android: .init(configured: false, verified: nil)),
                                   email: .init(configured: email, receivesReplies: email), helpCentreArticles: 0)
         }
-        XCTAssertEqual(SupportReplyNotice.choose(status: nil, hasPushToken: false, hasEmail: false), .push, "unknown keeps the old line")
-        XCTAssertEqual(SupportReplyNotice.choose(status: status(push: true, email: true), hasPushToken: true, hasEmail: true), .push)
-        XCTAssertEqual(SupportReplyNotice.choose(status: status(push: true, email: true), hasPushToken: false, hasEmail: true), .email, "the app never registered for push")
-        XCTAssertEqual(SupportReplyNotice.choose(status: status(push: false, email: true), hasPushToken: true, hasEmail: true), .email)
-        XCTAssertEqual(SupportReplyNotice.choose(status: status(push: false, email: true), hasPushToken: true, hasEmail: false), .inApp)
-        XCTAssertEqual(SupportReplyNotice.choose(status: status(push: false, email: false), hasPushToken: false, hasEmail: true), .inApp)
+        let none = AppReferSupportReplyEmail.none
+        XCTAssertEqual(SupportReplyNotice.choose(status: nil, canAlert: true, replyEmail: none), .inApp, "unknown promises nothing")
+        XCTAssertEqual(SupportReplyNotice.choose(status: status(push: true, email: true), canAlert: true, replyEmail: none), .push)
+        XCTAssertEqual(SupportReplyNotice.choose(status: status(push: true, email: true), canAlert: false, replyEmail: none), .inApp, "not registered, or notifications are off")
+        XCTAssertEqual(SupportReplyNotice.choose(status: status(push: false, email: true), canAlert: true, replyEmail: none), .inApp)
+        XCTAssertEqual(SupportReplyNotice.choose(status: status(push: false, email: true), canAlert: true, replyEmail: none), .inApp)
+        XCTAssertEqual(SupportReplyNotice.choose(status: status(push: false, email: false), canAlert: false, replyEmail: none), .inApp)
+        // Where the customer chooses, only a confirmed address counts.
+        func choice(_ available: Bool, _ enabled: Bool, _ pending: Bool) -> SupportReplyNotice {
+            .choose(status: status(push: false, email: true), canAlert: false, replyEmail: .init(available: available, enabled: enabled, pending: pending))
+        }
+        XCTAssertEqual(choice(true, true, false), .email)
+        XCTAssertEqual(choice(true, false, false), .inApp)
+        XCTAssertEqual(choice(true, false, true), .inApp)
+        XCTAssertEqual(choice(false, true, false), .inApp, "sending is switched off")
+        XCTAssertEqual(SupportReplyNotice.choose(status: status(push: false, email: true), canAlert: false, replyEmail: nil), .inApp, "couldn't be read")
         XCTAssertEqual(SupportReplyNotice.email.text(nil), SupportStrings.text("support.status.sentNoticeEmailNoTime"))
     }
 }

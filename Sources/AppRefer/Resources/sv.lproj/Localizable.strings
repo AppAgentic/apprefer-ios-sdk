@@ -338,3 +338,55 @@
 "support.testimonial.withdraw" = "Stoppa offentlig användning";
 /* VoiceOver/TalkBack label of the preview. */
 "support.testimonial.a11y.preview" = "Din valda bild eller video";
+/* Native support replies */
+"support.alerts.offer" = "Meddela mig när ni svarar";
+/* Native support replies */
+"support.alerts.title" = "När vi svarar";
+/* Native support replies */
+"support.alerts.always" = "Svar visas alltid här i chatten.";
+/* Native support replies */
+"support.alerts.push" = "Skicka en notis";
+/* Native support replies */
+"support.alerts.push.hint" = "Notisen visar bara att du har fått svar, aldrig vad det står.";
+/* Native support replies */
+"support.alerts.push.blocked" = "Notiser är avstängda. Tryck för att öppna Inställningar.";
+/* Native support replies */
+"support.thread.gone" = "Den här konversationen är inte tillgänglig här.";
+/* Native support replies */
+"support.thread.retry" = "Försök igen";
+/* Native support replies */
+"support.email.offer" = "Mejla mig om jag missar ett svar";
+/* Native support replies */
+"support.email.on" = "Påminnelser via mejl är aktiverade";
+/* Native support replies */
+"support.email.turnOff" = "Stäng av";
+/* Native support replies */
+"support.email.enterCode" = "Ange koden vi mejlade dig";
+/* Native support replies */
+"support.email.address.body" = "Vi mejlar dig en sexsiffrig kod för att kontrollera att adressen är din.";
+/* Native support replies */
+"support.email.address.hint" = "Din e-postadress";
+/* Native support replies */
+"support.email.address.send" = "Skicka kod";
+/* Native support replies */
+"support.email.code.body" = "Ange den sexsiffriga koden vi mejlade dig. Den gäller i 10 minuter.";
+/* Native support replies */
+"support.email.code.hint" = "Sexsiffrig kod";
+/* Native support replies */
+"support.email.code.confirm" = "Bekräfta";
+/* Native support replies */
+"support.email.code.otherAddress" = "Använd en annan adress";
+/* Native support replies */
+"support.email.error.address" = "Kontrollera e-postadressen.";
+/* Native support replies */
+"support.email.error.refused" = "Vi kan inte skicka mejl till den adressen.";
+/* Native support replies */
+"support.email.error.code" = "Koden fungerade inte. Kontrollera den och försök igen.";
+/* Native support replies */
+"support.email.error.expired" = "Koden gäller inte längre. Be om en ny.";
+/* Native support replies */
+"support.email.title" = "Svar via mejl";
+/* Native support replies */
+"support.email.cancel" = "Avbryt";
+/* Native support replies */
+"support.email.unsure" = "Det kan hända att du inte får svar via mejl just nu";

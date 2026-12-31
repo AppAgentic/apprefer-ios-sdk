@@ -338,3 +338,55 @@
 "support.testimonial.withdraw" = "Διακοπή δημόσιας χρήσης";
 /* VoiceOver/TalkBack label of the preview. */
 "support.testimonial.a11y.preview" = "Η φωτογραφία ή το βίντεο που επέλεξες";
+/* Native support replies */
+"support.alerts.offer" = "Ειδοποιήστε με όταν απαντήσετε";
+/* Native support replies */
+"support.alerts.title" = "Όταν απαντήσουμε";
+/* Native support replies */
+"support.alerts.always" = "Οι απαντήσεις εμφανίζονται πάντα εδώ στη συνομιλία.";
+/* Native support replies */
+"support.alerts.push" = "Αποστολή ειδοποίησης";
+/* Native support replies */
+"support.alerts.push.hint" = "Η ειδοποίηση δείχνει μόνο ότι έχεις απάντηση, ποτέ το περιεχόμενό της.";
+/* Native support replies */
+"support.alerts.push.blocked" = "Οι ειδοποιήσεις είναι απενεργοποιημένες. Πάτησε για να ανοίξεις τις Ρυθμίσεις.";
+/* Native support replies */
+"support.thread.gone" = "Αυτή η συνομιλία δεν είναι διαθέσιμη εδώ.";
+/* Native support replies */
+"support.thread.retry" = "Δοκίμασε ξανά";
+/* Native support replies */
+"support.email.offer" = "Στείλτε μου email αν μου ξεφύγει κάποια απάντηση";
+/* Native support replies */
+"support.email.on" = "Οι υπενθυμίσεις μέσω email είναι ενεργές";
+/* Native support replies */
+"support.email.turnOff" = "Απενεργοποίηση";
+/* Native support replies */
+"support.email.enterCode" = "Βάλε τον κωδικό που σου στείλαμε με email";
+/* Native support replies */
+"support.email.address.body" = "Θα σου στείλουμε με email έναν 6ψήφιο κωδικό για να βεβαιωθούμε ότι η διεύθυνση είναι δική σου.";
+/* Native support replies */
+"support.email.address.hint" = "Η διεύθυνση email σου";
+/* Native support replies */
+"support.email.address.send" = "Αποστολή κωδικού";
+/* Native support replies */
+"support.email.code.body" = "Βάλε τον 6ψήφιο κωδικό που σου στείλαμε με email. Ισχύει για 10 λεπτά.";
+/* Native support replies */
+"support.email.code.hint" = "6ψήφιος κωδικός";
+/* Native support replies */
+"support.email.code.confirm" = "Επιβεβαίωση";
+/* Native support replies */
+"support.email.code.otherAddress" = "Χρήση άλλης διεύθυνσης";
+/* Native support replies */
+"support.email.error.address" = "Έλεγξε τη διεύθυνση email.";
+/* Native support replies */
+"support.email.error.refused" = "Δεν μπορούμε να στείλουμε email σε αυτή τη διεύθυνση.";
+/* Native support replies */
+"support.email.error.code" = "Ο κωδικός δεν έγινε δεκτός. Έλεγξέ τον και δοκίμασε ξανά.";
+/* Native support replies */
+"support.email.error.expired" = "Ο κωδικός δεν ισχύει πια. Ζήτησε νέο κωδικό.";
+/* Native support replies */
+"support.email.title" = "Απαντήσεις μέσω email";
+/* Native support replies */
+"support.email.cancel" = "Ακύρωση";
+/* Native support replies */
+"support.email.unsure" = "Ίσως να μη λαμβάνεις απαντήσεις μέσω email αυτή τη στιγμή";

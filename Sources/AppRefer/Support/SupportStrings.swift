@@ -108,7 +108,7 @@ enum SupportStrings {
 
     /// The text for `key` with `{placeholders}` filled in.
     static func text(_ key: String, _ arguments: [String: String] = [:]) -> String {
-        let template = overrides[key] ?? bundled(key, language: language) ?? bundled(key, language: "en") ?? key
+        let template = overrides[key] ?? bundled(key, language: language) ?? bundled(key, language: "en") ?? SupportReplyText.english[key] ?? key
         return fill(template, arguments)
     }
 

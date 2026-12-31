@@ -338,3 +338,55 @@
 "support.testimonial.withdraw" = "Stop public use";
 /* VoiceOver/TalkBack label of the preview. */
 "support.testimonial.a11y.preview" = "Your selected photo or video";
+/* Native support replies */
+"support.alerts.offer" = "Tell me when you reply";
+/* Native support replies */
+"support.alerts.title" = "When we reply";
+/* Native support replies */
+"support.alerts.always" = "Replies always appear here in the chat.";
+/* Native support replies */
+"support.alerts.push" = "Send a notification";
+/* Native support replies */
+"support.alerts.push.hint" = "It says you have a reply, never what it says.";
+/* Native support replies */
+"support.alerts.push.blocked" = "Notifications are turned off. Tap to open Settings.";
+/* Native support replies */
+"support.thread.gone" = "This conversation isn't available here.";
+/* Native support replies */
+"support.thread.retry" = "Try again";
+/* Native support replies */
+"support.email.offer" = "Email me if I miss a reply";
+/* Native support replies */
+"support.email.on" = "Email reminders are on";
+/* Native support replies */
+"support.email.turnOff" = "Turn off";
+/* Native support replies */
+"support.email.enterCode" = "Enter the code we emailed you";
+/* Native support replies */
+"support.email.address.body" = "We'll email you a 6-digit code to check the address is yours.";
+/* Native support replies */
+"support.email.address.hint" = "Your email address";
+/* Native support replies */
+"support.email.address.send" = "Send code";
+/* Native support replies */
+"support.email.code.body" = "Enter the 6-digit code we emailed you. It lasts 10 minutes.";
+/* Native support replies */
+"support.email.code.hint" = "6-digit code";
+/* Native support replies */
+"support.email.code.confirm" = "Confirm";
+/* Native support replies */
+"support.email.code.otherAddress" = "Use a different address";
+/* Native support replies */
+"support.email.error.address" = "Check the email address.";
+/* Native support replies */
+"support.email.error.refused" = "We can't email that address.";
+/* Native support replies */
+"support.email.error.code" = "That code didn't work. Check it and try again.";
+/* Native support replies */
+"support.email.error.expired" = "That code no longer works. Ask for a new one.";
+/* Native support replies */
+"support.email.title" = "Replies by email";
+/* Native support replies */
+"support.email.cancel" = "Cancel";
+/* Native support replies */
+"support.email.unsure" = "Replies may not reach your email right now";

@@ -338,3 +338,55 @@
 "support.testimonial.withdraw" = "Herkese açık kullanımı durdur";
 /* VoiceOver/TalkBack label of the preview. */
 "support.testimonial.a11y.preview" = "Seçtiğin fotoğraf veya video";
+/* Native support replies */
+"support.alerts.offer" = "Yanıt geldiğinde bana haber ver";
+/* Native support replies */
+"support.alerts.title" = "Yanıt verdiğimizde";
+/* Native support replies */
+"support.alerts.always" = "Yanıtlar her zaman burada, sohbette görünür.";
+/* Native support replies */
+"support.alerts.push" = "Bildirim gönder";
+/* Native support replies */
+"support.alerts.push.hint" = "Bildirim yalnızca yanıt geldiğini belirtir, yanıtın içeriğini asla göstermez.";
+/* Native support replies */
+"support.alerts.push.blocked" = "Bildirimler kapalı. Ayarlar’ı açmak için dokun.";
+/* Native support replies */
+"support.thread.gone" = "Bu sohbete buradan erişilemiyor.";
+/* Native support replies */
+"support.thread.retry" = "Tekrar dene";
+/* Native support replies */
+"support.email.offer" = "Bir yanıtı kaçırırsam bana e-posta gönder";
+/* Native support replies */
+"support.email.on" = "E-posta hatırlatmaları açık";
+/* Native support replies */
+"support.email.turnOff" = "Kapat";
+/* Native support replies */
+"support.email.enterCode" = "E-postayla gönderdiğimiz kodu gir";
+/* Native support replies */
+"support.email.address.body" = "Adresin sana ait olduğunu doğrulamak için e-postayla 6 haneli bir kod göndereceğiz.";
+/* Native support replies */
+"support.email.address.hint" = "E-posta adresin";
+/* Native support replies */
+"support.email.address.send" = "Kod gönder";
+/* Native support replies */
+"support.email.code.body" = "E-postayla gönderdiğimiz 6 haneli kodu gir. Kod 10 dakika geçerlidir.";
+/* Native support replies */
+"support.email.code.hint" = "6 haneli kod";
+/* Native support replies */
+"support.email.code.confirm" = "Onayla";
+/* Native support replies */
+"support.email.code.otherAddress" = "Başka bir adres kullan";
+/* Native support replies */
+"support.email.error.address" = "E-posta adresini kontrol et.";
+/* Native support replies */
+"support.email.error.refused" = "Bu adrese e-posta gönderemiyoruz.";
+/* Native support replies */
+"support.email.error.code" = "Kod kabul edilmedi. Kodu kontrol edip tekrar dene.";
+/* Native support replies */
+"support.email.error.expired" = "Bu kod artık geçerli değil. Yeni bir kod iste.";
+/* Native support replies */
+"support.email.title" = "E-postayla yanıtlar";
+/* Native support replies */
+"support.email.cancel" = "Vazgeç";
+/* Native support replies */
+"support.email.unsure" = "Şu anda yanıtlar e-posta adresine ulaşmayabilir";

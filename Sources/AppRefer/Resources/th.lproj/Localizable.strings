@@ -336,3 +336,55 @@
 "support.testimonial.withdraw" = "หยุดการใช้แบบสาธารณะ";
 /* VoiceOver/TalkBack label of the preview. */
 "support.testimonial.a11y.preview" = "รูปภาพหรือวิดีโอที่คุณเลือก";
+/* Native support replies */
+"support.alerts.offer" = "แจ้งฉันเมื่อมีคำตอบ";
+/* Native support replies */
+"support.alerts.title" = "เมื่อเราตอบกลับ";
+/* Native support replies */
+"support.alerts.always" = "คำตอบจะแสดงที่นี่ในแชทเสมอ";
+/* Native support replies */
+"support.alerts.push" = "ส่งการแจ้งเตือน";
+/* Native support replies */
+"support.alerts.push.hint" = "การแจ้งเตือนจะบอกแค่ว่ามีคำตอบ โดยไม่แสดงเนื้อหา";
+/* Native support replies */
+"support.alerts.push.blocked" = "การแจ้งเตือนปิดอยู่ แตะเพื่อเปิดการตั้งค่า";
+/* Native support replies */
+"support.thread.gone" = "ไม่สามารถเปิดการสนทนานี้ได้ที่นี่";
+/* Native support replies */
+"support.thread.retry" = "ลองอีกครั้ง";
+/* Native support replies */
+"support.email.offer" = "ส่งอีเมลถึงฉันหากฉันพลาดคำตอบ";
+/* Native support replies */
+"support.email.on" = "เปิดการเตือนทางอีเมลแล้ว";
+/* Native support replies */
+"support.email.turnOff" = "ปิด";
+/* Native support replies */
+"support.email.enterCode" = "กรอกรหัสที่เราส่งให้ทางอีเมล";
+/* Native support replies */
+"support.email.address.body" = "เราจะส่งรหัส 6 หลักทางอีเมลเพื่อยืนยันว่าที่อยู่อีเมลนี้เป็นของคุณ";
+/* Native support replies */
+"support.email.address.hint" = "ที่อยู่อีเมลของคุณ";
+/* Native support replies */
+"support.email.address.send" = "ส่งรหัส";
+/* Native support replies */
+"support.email.code.body" = "กรอกรหัส 6 หลักที่เราส่งให้ทางอีเมล รหัสใช้ได้ 10 นาที";
+/* Native support replies */
+"support.email.code.hint" = "รหัส 6 หลัก";
+/* Native support replies */
+"support.email.code.confirm" = "ยืนยัน";
+/* Native support replies */
+"support.email.code.otherAddress" = "ใช้ที่อยู่อีเมลอื่น";
+/* Native support replies */
+"support.email.error.address" = "ตรวจสอบที่อยู่อีเมล";
+/* Native support replies */
+"support.email.error.refused" = "เราไม่สามารถส่งอีเมลไปยังที่อยู่นี้ได้";
+/* Native support replies */
+"support.email.error.code" = "รหัสนี้ใช้ไม่ได้ โปรดตรวจสอบแล้วลองอีกครั้ง";
+/* Native support replies */
+"support.email.error.expired" = "รหัสนี้ใช้ไม่ได้แล้ว โปรดขอรหัสใหม่";
+/* Native support replies */
+"support.email.title" = "คำตอบทางอีเมล";
+/* Native support replies */
+"support.email.cancel" = "ยกเลิก";
+/* Native support replies */
+"support.email.unsure" = "ตอนนี้คุณอาจไม่ได้รับคำตอบทางอีเมล";

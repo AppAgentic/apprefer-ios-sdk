@@ -336,3 +336,55 @@
 "support.testimonial.withdraw" = "Dừng sử dụng công khai";
 /* VoiceOver/TalkBack label of the preview. */
 "support.testimonial.a11y.preview" = "Ảnh hoặc video bạn đã chọn";
+/* Native support replies */
+"support.alerts.offer" = "Báo cho tôi khi có phản hồi";
+/* Native support replies */
+"support.alerts.title" = "Khi chúng tôi phản hồi";
+/* Native support replies */
+"support.alerts.always" = "Phản hồi luôn hiển thị tại đây trong cuộc trò chuyện.";
+/* Native support replies */
+"support.alerts.push" = "Gửi thông báo";
+/* Native support replies */
+"support.alerts.push.hint" = "Thông báo chỉ cho biết bạn có phản hồi và không hiển thị nội dung.";
+/* Native support replies */
+"support.alerts.push.blocked" = "Thông báo đang tắt. Nhấn để mở phần Cài đặt.";
+/* Native support replies */
+"support.thread.gone" = "Cuộc trò chuyện này không khả dụng ở đây.";
+/* Native support replies */
+"support.thread.retry" = "Thử lại";
+/* Native support replies */
+"support.email.offer" = "Gửi email cho tôi nếu tôi bỏ lỡ phản hồi";
+/* Native support replies */
+"support.email.on" = "Đã bật lời nhắc qua email";
+/* Native support replies */
+"support.email.turnOff" = "Tắt";
+/* Native support replies */
+"support.email.enterCode" = "Nhập mã chúng tôi đã gửi qua email";
+/* Native support replies */
+"support.email.address.body" = "Chúng tôi sẽ gửi mã gồm 6 chữ số qua email để xác minh địa chỉ này là của bạn.";
+/* Native support replies */
+"support.email.address.hint" = "Địa chỉ email của bạn";
+/* Native support replies */
+"support.email.address.send" = "Gửi mã";
+/* Native support replies */
+"support.email.code.body" = "Nhập mã gồm 6 chữ số chúng tôi đã gửi qua email. Mã có hiệu lực trong 10 phút.";
+/* Native support replies */
+"support.email.code.hint" = "Mã gồm 6 chữ số";
+/* Native support replies */
+"support.email.code.confirm" = "Xác nhận";
+/* Native support replies */
+"support.email.code.otherAddress" = "Dùng địa chỉ khác";
+/* Native support replies */
+"support.email.error.address" = "Kiểm tra địa chỉ email.";
+/* Native support replies */
+"support.email.error.refused" = "Chúng tôi không thể gửi email đến địa chỉ này.";
+/* Native support replies */
+"support.email.error.code" = "Mã không được chấp nhận. Hãy kiểm tra mã rồi thử lại.";
+/* Native support replies */
+"support.email.error.expired" = "Mã này không còn hiệu lực. Hãy yêu cầu mã mới.";
+/* Native support replies */
+"support.email.title" = "Phản hồi qua email";
+/* Native support replies */
+"support.email.cancel" = "Hủy";
+/* Native support replies */
+"support.email.unsure" = "Hiện tại bạn có thể không nhận được phản hồi qua email";
