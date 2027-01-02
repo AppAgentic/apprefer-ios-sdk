@@ -59,6 +59,28 @@ private final class SupportRecorder093: URLProtocol, @unchecked Sendable {
     override func stopLoading() {}
 }
 
+private actor Gate093 {
+    private var entered = false
+    private var released = false
+    private var waiters: [CheckedContinuation<Void, Never>] = []
+    private var entryWaiters: [CheckedContinuation<Void, Never>] = []
+    func wait() async {
+        entered = true
+        let waiting = entryWaiters; entryWaiters = []
+        waiting.forEach { $0.resume() }
+        if !released { await withCheckedContinuation { waiters.append($0) } }
+    }
+    func waitUntilEntered() async {
+        if entered { return }
+        await withCheckedContinuation { entryWaiters.append($0) }
+    }
+    func release() {
+        released = true
+        let waiting = waiters; waiters = []
+        waiting.forEach { $0.resume() }
+    }
+}
+
 final class SDK093Tests: XCTestCase {
     private var env: BillingTestEnvironment!
     override func setUp() {
@@ -75,6 +97,33 @@ final class SDK093Tests: XCTestCase {
     func testVersion() {
         XCTAssertEqual(AppReferVersion.current, "0.16.0")
     }
+
+    /// The actor's stored clients can be replaced by replaceConfiguration() while a request is
+    /// in flight. The request must hold the client it started on; a release-only ASan build
+    /// without -enable-testing is the regression check, this covers it in normal tests.
+    func testInFlightRequestKeepsItsClientAcrossReconfiguration() async {
+        final class Held: AppReferPosting, @unchecked Sendable {
+            let gate = Gate093()
+            func post(_ path: String, body: [String: Any]) async -> [String: Any]? {
+                if path == "/api/track/conversion-value" { await gate.wait() }
+                return ["fine": 0, "coarse": "low", "sdkEnabled": true, "attribution": NSNull()]
+            }
+            func event(_ body: [String: Any]) async -> Int? { 200 }
+        }
+        let storage = AppReferStorage(defaults: UserDefaults(suiteName: UUID().uuidString)!, keychain: FakeDeviceIdKeychain())
+        let old = Held()
+        let sdk = AppRefer(config: AppReferConfig(apiKey: "pk_A"), storage: storage, trackingClient: old, firstPartyClient: old)
+        weak var weakOld = old
+        let refresh = Task { await sdk.refreshConversionValue(force: false) }
+        await old.gate.waitUntilEntered()
+        let next = Held()
+        await next.gate.release()
+        await sdk.replaceConfiguration(AppReferConfig(apiKey: "pk_B"), trackingClient: next, firstPartyClient: next)
+        XCTAssertNotNil(weakOld, "the in-flight request must keep its client alive after reconfiguration")
+        await old.gate.release()
+        await refresh.value
+    }
+
 
     private func attributionStorage(keychain: FakeDeviceIdKeychain = FakeDeviceIdKeychain()) -> AppReferStorage {
         AppReferStorage(defaults: UserDefaults(suiteName: UUID().uuidString)!, keychain: keychain)
