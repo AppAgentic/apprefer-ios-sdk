@@ -116,7 +116,8 @@ public enum AppReferBilling {
         defaultEntitlement: String? = nil,
         debug: Bool = false,
         logLevel: Int = 1,
-        environment: BillingEnvironment? = nil
+        environment: BillingEnvironment? = nil,
+        paywallLocale: String? = nil
     ) {
         let logger = AppReferLogger(debug: debug, logLevel: logLevel)
         lock.lock()
@@ -151,7 +152,7 @@ public enum AppReferBilling {
             storage: storage,
             queue: PendingPurchaseQueue(fileURL: storage.directory.appendingPathComponent("pending_purchases.json")),
             storeKit: storeKit,
-            options: .init(productEntitlements: entitlementsByProduct, defaultEntitlement: defaultEntitlement, environment: scope, automaticScope: automatic),
+            options: .init(productEntitlements: entitlementsByProduct, defaultEntitlement: defaultEntitlement, paywallLocale: paywallLocale, environment: scope, automaticScope: automatic),
             appUserId: appUserId,
             // Same gate as Support: no device id while collection is off, or after
             // reset() until configure runs again.

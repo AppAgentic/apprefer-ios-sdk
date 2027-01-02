@@ -825,3 +825,13 @@ AppReferBilling.configure(apiKey: "pk_live_…", environment: .sandbox)
 ```
 
 A test key cannot select production. Do not enable sandbox in your production build. Customer identities are shared, but cached snapshots and offline grants are accepted only for the selected environment. Historic unscoped caches and unknown local proof environments grant nothing until verified. Pending proofs are retained and classified by the server. Only exact proofs authorized by a new caller-initiated purchase may recover automatic selection after an outage or restart; legacy queues, migration and Restore do not change it. Successful recording consumes both proof and originating intent authorization atomically. Other-environment legacy receipts remain queued for that environment.
+
+### Paywall language
+
+Optionally pass the active app language as `paywallLocale` (a BCP 47 tag such as
+`fr-CA`) when configuring AppRefer Billing. This selects localized offering
+metadata and language audiences independently of store country. Use the app's
+resolved language. The value stays fixed for this billing instance. On a language
+change, initialize with the new tag on the next app launch. Cached offerings
+belong to the requested language. Omit this option to receive the full language
+document for local selection. Store product prices continue to come from the store.

@@ -19,6 +19,18 @@ final class OfferingsTests: XCTestCase {
         XCTAssertEqual(offerings.currentOffering(forPlacement: "onboarding")?.identifier, "default")
         XCTAssertNil(offerings.currentOffering(forPlacement: "settings"))
     }
+    func testAppLanguageScopesRequestsAndDiskCache() async throws {
+        let env = BillingTestEnvironment()
+        defer { env.cleanUp() }
+        let transport = MockBillingTransport.ok(json)
+        for language in ["fr-CA", "fr-CA", "ja"] {
+            let e = env.engine(transport: transport, storeKit: EmptyOfferingStore(), options: .init(paywallLocale: language))
+            _ = try await e.offerings()
+        }
+        XCTAssertEqual(transport.requests.compactMap { $0.jsonBody?["locale"] as? String }, ["fr-CA", "ja"])
+        XCTAssertNil(transport.requests.last?.jsonBody?["known"])
+    }
+
     func testConcurrentCallsShareRequestAndFreshCache() async throws {
         let env = BillingTestEnvironment(); defer { env.cleanUp() }
         let transport = MockBillingTransport.ok(json)
