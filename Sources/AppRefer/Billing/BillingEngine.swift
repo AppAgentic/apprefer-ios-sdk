@@ -19,6 +19,7 @@ actor BillingEngine {
     struct Options: Sendable {
         var productEntitlements: [String: [String]] = [:]
         var defaultEntitlement: String?
+        var paywallLocale: String? = nil
         var environment: (@Sendable () -> BillingEnvironment?)?
         var automaticScope: AutomaticBillingScope?
         /// How long a server answer counts as fresh for `.cachedOrFetched`.
@@ -41,16 +42,18 @@ actor BillingEngine {
     private func loadOfferings(policy: AppReferBilling.FetchPolicy, generation: Int) async throws -> AppReferOfferings {
         guard let user = activeUser(), let bucket = storage.offeringsBucketId() else { throw AppReferBillingError.storage("Billing identity is unreadable") }
         var cached = offeringsCache[user] ?? storage.cachedOfferings(for: user)
+        if cached?.paywallLocale != options.paywallLocale { cached = nil }
         if offeringsInvalidated || policy == .fetchCurrent || cached == nil || now().timeIntervalSince(cached!.fetchedAt) >= 300 {
             do {
                 var fields = ["appUserId": user, "bucketId": bucket, "platform": "ios"]
                 if let country = await storeKit.storefrontCountry() { fields["country"] = country }
+                fields["locale"] = options.paywallLocale
                 fields["appVersion"] = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
                 let c = cached?.response.context
                 let known: [String: String]? = c?.experimentId.flatMap { exp in c?.variantId.map { ["experimentId": exp, "variantId": $0] } }
                 let data = try await api.sendRaw(.offerings(body: fields, known: known))
                 guard let response = try? JSONDecoder().decode(OfferingsResponse.self, from: data) else { throw AppReferBillingError.invalidResponse }
-                cached = CachedOfferings(response: response, fetchedAt: now())
+                cached = CachedOfferings(response: response, fetchedAt: now(), paywallLocale: options.paywallLocale)
                 if generation == offeringsGeneration {
                     offeringsInvalidated = false
                     storage.saveOfferings(cached!, for: user)

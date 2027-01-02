@@ -84,7 +84,7 @@ public struct AppReferOfferings: Sendable {
         return current?.forPlacement(placement)
     }
 }
-struct CachedOfferings: Codable, Sendable { let response: OfferingsResponse; var fetchedAt: Date }
+struct CachedOfferings: Codable, Sendable { let response: OfferingsResponse; var fetchedAt: Date; var paywallLocale: String? = nil }
 struct OfferingsResponse: Codable, Sendable {
     struct Offering: Codable, Sendable {
         struct Package: Codable, Sendable { let id: String; let packageType: String?; let productId: String? }
