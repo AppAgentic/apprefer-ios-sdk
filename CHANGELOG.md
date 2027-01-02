@@ -1,6 +1,7 @@
-## Unreleased
+## 0.17.0
 
 - Fixed a launch crash: `configure(apiKey:)` followed by `configure(apiKey:, userId:)` (or any reconfiguration) while a request is in flight could free the HTTP client the request was still using. Requests now hold their client for the whole call. No API change.
+- AppRefer Billing accepts an optional `paywallLocale` (a BCP 47 tag such as `fr-CA`) so offerings return localized metadata and language audiences independently of store country. Cached offerings belong to the requested language; omit it for the full language document.
 - Support unread: `refreshUnread()` (throws when it can't be confirmed), `lastUnreadCount` and `onUnreadChange`. The last confirmed count is kept on the device, so an outage or a restart no longer reads as zero, and it is cleared when the session ends. `unreadCount()` returns that last count on failure and no longer starts a session for someone who never opened Support.
 - Support replies: `AppReferSupport.conversationId(in:)` reads a reply notification, `owns(conversationId:)` checks it belongs to the current customer without marking it read, and `visibleConversationId` says which one is on screen. A conversation the customer doesn't own shows "not available" with no message field; a failed load offers Try again.
 - Reply notifications as the customer's choice: `replyAlerts`, `onReplyAlertsChange`, `enableReplyNotifications(deviceToken:)` and `disableReplyNotifications()`. The last choice always wins; turning off while offline is finished on a later launch. If the server replaces the session, the device is registered again on the new one.

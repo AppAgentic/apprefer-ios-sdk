@@ -95,7 +95,7 @@ final class SDK093Tests: XCTestCase {
     }
 
     func testVersion() {
-        XCTAssertEqual(AppReferVersion.current, "0.16.0")
+        XCTAssertEqual(AppReferVersion.current, "0.17.0")
     }
 
     /// The actor's stored clients can be replaced by replaceConfiguration() while a request is
