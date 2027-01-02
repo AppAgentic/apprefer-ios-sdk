@@ -168,6 +168,37 @@ public actor AppRefer {
         consent == .granted ? trackingClient : firstPartyClient
     }
 
+    /// Holds a client for the whole of one request. The SDK is an actor, so `await` on the
+    /// stored client releases the actor and an unowned client can be freed by
+    /// replaceConfiguration() before the request resumes (launch crash, 2 Jan).
+    private func post(_ path: String, body: [String: Any], using client: AppReferPosting) async -> [String: Any]? {
+        let held = client
+        let result = await held.post(path, body: body)
+        withExtendedLifetime(held) {}
+        return result
+    }
+
+    private func eventResponse(_ body: [String: Any], headers: [String: String]? = nil, using client: AppReferPosting) async -> ProductEventResponse {
+        let held = client
+        let result: ProductEventResponse
+        if let headers { result = await held.eventResponse(body, headers: headers) }
+        else { result = await held.eventResponse(body) }
+        withExtendedLifetime(held) {}
+        return result
+    }
+
+    private func cancel(_ client: AppReferPosting) async {
+        let held = client
+        await held.cancel()
+        withExtendedLifetime(held) {}
+    }
+
+    private func cancelEvents(_ client: AppReferPosting) async {
+        let held = client
+        await held.cancelEvents()
+        withExtendedLifetime(held) {}
+    }
+
     // MARK: - Public API
 
     /// Configure the SDK and resolve attribution.
@@ -408,8 +439,8 @@ public actor AppRefer {
         conversionRecheckTask?.cancel(); conversionRecheckTask = nil
         conversionRecheckScheduled = false
         await _clearPendingEvents()
-        await trackingClient.cancel()
-        await firstPartyClient.cancel()
+        await cancel(trackingClient)
+        await cancel(firstPartyClient)
     }
 
     public static func clearPendingEvents() async {
@@ -423,8 +454,8 @@ public actor AppRefer {
         retryTask = nil
         storage.pendingEvents = nil
         draining = false
-        await trackingClient.cancelEvents()
-        await firstPartyClient.cancelEvents()
+        await cancelEvents(trackingClient)
+        await cancelEvents(firstPartyClient)
     }
 
     func replaceConfiguration(_ newConfig: AppReferConfig, expectedAccountEpoch: Int? = nil, trackingClient: AppReferPosting? = nil, firstPartyClient: AppReferPosting? = nil) async {
@@ -437,8 +468,8 @@ public actor AppRefer {
         draining = false
         retryTask?.cancel(); retryTask = nil
         consentSyncTask?.cancel(); consentSyncTask = nil
-        await self.trackingClient.cancel()
-        await self.firstPartyClient.cancel()
+        await cancel(self.trackingClient)
+        await cancel(self.firstPartyClient)
         guard epoch == generation, expectedAccountEpoch == nil || expectedAccountEpoch == Self.accountEpoch() else { return }
         config = newConfig
         logger = AppReferLogger(debug: newConfig.debug, logLevel: newConfig.logLevel)
@@ -460,8 +491,8 @@ public actor AppRefer {
         conversionRecheckScheduled = false
         storage.clearUser()
         await _clearPendingEvents()
-        await trackingClient.cancel()
-        await firstPartyClient.cancel()
+        await cancel(trackingClient)
+        await cancel(firstPartyClient)
     }
 
     func attributionResult() -> AppReferAttributionResult {
@@ -580,7 +611,7 @@ public actor AppRefer {
         pendingConfigureSent = true
         logger.info("Sending configure request...")
         let epoch = generation
-        guard let response = await client(for: consent).post("/api/track/configure", body: body) else {
+        guard let response = await post("/api/track/configure", body: body, using: client(for: consent)) else {
             guard epoch == generation else { return nil }
             lastConfigureFailed = true
             logger.error("Configure request failed")
@@ -702,7 +733,7 @@ public actor AppRefer {
         pendingConfigureSent = true
         logger.info("Reporting tracking consent: \(consent.rawValue)")
         let epoch = generation
-        guard let response = await client(for: consent).post("/api/track/configure", body: body) else {
+        guard let response = await post("/api/track/configure", body: body, using: client(for: consent)) else {
             guard epoch == generation else { return nil }
             lastConfigureFailed = true
             logger.warn("Tracking consent not reported; will retry")
@@ -789,7 +820,7 @@ public actor AppRefer {
         if let firstRun = storage.firstRunDate() {
             body["installed_at"] = ISO8601DateFormatter().string(from: firstRun)
         }
-        guard let response = await firstPartyClient.post("/api/track/conversion-value", body: body),
+        guard let response = await post("/api/track/conversion-value", body: body, using: firstPartyClient),
               let fine = response["fine"] as? Int,
               let coarse = (response["coarse"] as? String).flatMap(AppReferCoarseValue.init(rawValue:)) else { return false }
         guard epoch == generation, storage.isCollectionEnabled() else { return false }
@@ -896,9 +927,9 @@ public actor AppRefer {
             let transport = client(for: trackingStatus.current())
             let response: ProductEventResponse
             if let headers = AppRefer.engagementHeaders(stamp: event.engagementStamp) {
-                response = await transport.eventResponse(body, headers: headers)
+                response = await eventResponse(body, headers: headers, using: transport)
             } else {
-                response = await transport.eventResponse(body)
+                response = await eventResponse(body, using: transport)
             }
             let status = response.status
             guard epoch == eventGeneration, !Task.isCancelled else { break }
@@ -967,7 +998,7 @@ public actor AppRefer {
         ]
 
         logger.info("Sending advanced matching data")
-        _ = await trackingClient.post("/api/track/event", body: body)
+        _ = await post("/api/track/event", body: body, using: trackingClient)
     }
 
     private func _setUserId(_ userId: String) async {
@@ -981,7 +1012,7 @@ public actor AppRefer {
             "event_name": "_set_user_id",
             "properties": ["user_id": userId],
         ]
-        _ = await client(for: trackingStatus.current()).post("/api/track/event", body: body)
+        _ = await post("/api/track/event", body: body, using: client(for: trackingStatus.current()))
     }
 }
 
